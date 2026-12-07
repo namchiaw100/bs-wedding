@@ -272,6 +272,9 @@ h2 { font-size: clamp(2.1rem, 5vw, 2.8rem); }
 .stepper button:disabled { opacity: .4; cursor: default; }
 .stepper output { min-width: 64px; text-align: center; font-weight: 500; font-variant-numeric: tabular-nums; }
 .attend-only { display: grid; gap: 22px; }
+.companions { display: grid; gap: 10px; }
+.companions .row { display: grid; grid-template-columns: 30px 1fr; gap: 10px; align-items: center; }
+.companions .row b { width: 30px; height: 30px; border-radius: 50%; background: var(--mist); color: var(--forest); display: grid; place-items: center; font-weight: 500; font-size: .9rem; }
 .err { color: #9B2C24; font-size: .9rem; }
 .form .btn { width: 100%; padding-block: 14px; font-size: 1.05rem; }
 .thanks { width: 100%; max-width: 620px; background: var(--white); border-radius: 18px; padding: 26px 22px; display: grid; justify-items: center; gap: 8px; text-align: center; }
@@ -649,6 +652,10 @@ footer.site .wrap { padding-block: 48px 72px; }
             <button type="button" id="c-plus" aria-label="เพิ่มจำนวน">+</button>
           </div>
         </div>
+        <div class="q" id="comp-q" hidden>
+          <span class="ql" style="font-weight:600">ชื่อผู้ติดตาม <span class="opt-note">(ไม่บังคับ ช่วยให้บ่าวสาวเตรียมที่นั่งได้ถูก)</span></span>
+          <div class="companions" id="companions"></div>
+        </div>
       </div>
 
       <div class="q">
@@ -801,6 +808,32 @@ var RSVP_ENDPOINT = 'https://script.google.com/macros/s/AKfycbx0JkLQeYfKkWyp0au0
     count = Math.min(10, Math.max(1, n));
     $('c-out').textContent = count + (count === 10 ? '+ คน' : ' คน');
     $('c-minus').disabled = count === 1; $('c-plus').disabled = count === 10;
+    renderCompanions();
+  }
+  var compNames = [];
+  function readCompanions() {
+    Array.prototype.forEach.call($('companions').querySelectorAll('input'), function (el, i) { compNames[i] = el.value; });
+  }
+  function renderCompanions() {
+    var box = $('companions'); if (!box) return;
+    readCompanions();
+    var need = count - 1;
+    $('comp-q').hidden = need < 1;
+    while (box.children.length > need) box.removeChild(box.lastChild);
+    while (box.children.length < need) {
+      var i = box.children.length, row = document.createElement('div'), inp = document.createElement('input');
+      row.className = 'row';
+      row.innerHTML = '<b aria-hidden="true">' + (i + 2) + '</b>';
+      inp.className = 'text-in'; inp.type = 'text'; inp.maxLength = 60;
+      inp.placeholder = 'ชื่อผู้ติดตามคนที่ ' + (i + 1);
+      inp.setAttribute('aria-label', 'ชื่อผู้ติดตามคนที่ ' + (i + 1));
+      inp.value = compNames[i] || '';
+      row.appendChild(inp); box.appendChild(row);
+    }
+  }
+  function companions() {
+    readCompanions();
+    return compNames.slice(0, count - 1).map(function (v) { return (v || '').trim(); }).filter(Boolean);
   }
   setCount(1);
   $('c-minus').addEventListener('click', function () { setCount(count - 1); });
@@ -914,6 +947,7 @@ var RSVP_ENDPOINT = 'https://script.google.com/macros/s/AKfycbx0JkLQeYfKkWyp0au0
       name: name, attend: attend, side: side,
       party: attend === 'yes' ? radio('party') : '',
       guests: attend === 'yes' ? count : 0,
+      companions: attend === 'yes' ? companions().join(', ').slice(0, 500) : '',
       diet: '',
       wish: $('f-wish').value.trim().slice(0, 300),
       time: Date.now()

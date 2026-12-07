@@ -3,12 +3,14 @@
  * วิธีติดตั้งดูที่ README.md ในโฟลเดอร์เดียวกัน
  */
 var SHEET_NAME = 'RSVP';
-var HEADERS = ['เวลา', 'ชื่อ', 'มาร่วมงาน', 'ฝ่าย', 'มากับ', 'จำนวน (คน)', 'อาหารที่ทานไม่ได้', 'คำอวยพร', 'time'];
+var HEADERS = ['เวลา', 'ชื่อ', 'มาร่วมงาน', 'ฝ่าย', 'มากับ', 'จำนวน (คน)', 'อาหารที่ทานไม่ได้', 'คำอวยพร', 'time', 'ชื่อผู้ติดตาม'];
 
 function sheet_() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var sh = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
   if (sh.getLastRow() === 0) sh.appendRow(HEADERS);
+  /* ชีตเก่าที่ยังไม่มีคอลัมน์ "ชื่อผู้ติดตาม" ให้เติมหัวคอลัมน์ให้ */
+  else if (sh.getRange(1, HEADERS.length).getValue() === '') sh.getRange(1, HEADERS.length).setValue(HEADERS[HEADERS.length - 1]);
   return sh;
 }
 
@@ -20,13 +22,13 @@ function doPost(e) {
   try {
     sheet_().appendRow([
       new Date(), clean_(d.name, 60), d.attend === 'yes' ? 'มา' : 'ไม่มา', clean_(d.side, 10), clean_(d.party, 10),
-      Number(d.guests) || 0, clean_(d.diet, 200), clean_(d.wish, 300), Date.now()
+      Number(d.guests) || 0, clean_(d.diet, 200), clean_(d.wish, 300), Date.now(), clean_(d.companions, 500)
     ]);
   } finally { lock.releaseLock(); }
   return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
 }
 
-/* ส่งกลับเฉพาะข้อมูลที่แสดงบนการ์ด (ไม่ส่งข้อมูลอาหาร) */
+/* ส่งกลับเฉพาะข้อมูลที่แสดงบนการ์ด (ไม่ส่งชื่อผู้ติดตามและข้อมูลอาหาร) */
 function doGet() {
   var values = sheet_().getDataRange().getValues().slice(1);
   var rows = values.map(function (r) {
