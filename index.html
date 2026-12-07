@@ -181,14 +181,17 @@ h2 { font-size: clamp(2.1rem, 5vw, 2.8rem); }
 .when-card .place span { color: var(--muted); font-size: .95rem; }
 
 /* ---------- Timeline ---------- */
-.timeline { list-style: none; margin: 18px 0 0; padding: 0; width: 100%; max-width: 820px; display: grid; grid-template-columns: repeat(3, 1fr); position: relative; }
-.timeline::before { content: ""; position: absolute; left: 6%; right: 6%; top: 128px; height: 1px; background: var(--ink); opacity: .5; }
-.timeline li { display: grid; justify-items: center; text-align: center; position: relative; min-width: 0; padding-inline: 6px; }
-.timeline .pic { height: 112px; display: grid; place-items: end center; }
-.timeline .pic img { max-height: 104px; width: auto; }
-.timeline .dot { width: 16px; height: 16px; border-radius: 50%; background: var(--ink); border: 4px solid var(--paper-2); margin: 8px 0 12px; position: relative; z-index: 1; }
-.tl-time { font-weight: 500; font-size: 1.08rem; color: var(--forest); font-variant-numeric: tabular-nums; }
-.tl-what { font-size: 1.04rem; }
+.timeline { list-style: none; margin: 22px 0 0; padding: 0; width: 100%; max-width: 560px; display: grid; gap: 0; position: relative; text-align: left; }
+.timeline::before { content: ""; position: absolute; left: 127px; top: 22px; bottom: 40px; width: 1px; background: var(--moss); opacity: .45; }
+.timeline li { display: grid; grid-template-columns: 112px 32px 1fr; align-items: start; padding: 10px 0; position: relative; }
+.tl-time { justify-self: start; background: var(--forest); color: var(--cream); border-radius: 99px; padding: 5px 0; width: 112px; text-align: center; font-weight: 500; font-size: 1rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.timeline li.last .tl-time { background: var(--rose); font-size: .92rem; }
+.timeline .dot { justify-self: center; margin-top: 10px; width: 11px; height: 11px; border-radius: 50%; background: var(--forest); border: 3px solid var(--paper-2); box-sizing: content-box; position: relative; z-index: 1; }
+.tl-body { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: start; padding-top: 2px; }
+.tl-what { font-size: 1.06rem; font-weight: 500; color: var(--ink); line-height: 1.45; }
+.tl-note { display: block; font-size: .9rem; font-weight: 400; color: var(--muted); margin-top: 2px; }
+.tl-ico { width: 52px; height: 44px; object-fit: contain; opacity: .9; }
+.tl-foot { margin-top: 18px; font-size: .92rem; color: var(--muted); }
 
 /* ---------- Venue ---------- */
 .venue-head { display: flex; align-items: center; gap: 12px; }
@@ -312,12 +315,13 @@ footer.site .wrap { padding-block: 48px 72px; }
   .pair-mid span { display: none; }
   .pair-mid svg { width: 26px; height: 24px; }
   .person .en { letter-spacing: .14em; font-size: .7rem; }
-  .timeline { grid-template-columns: 1fr; gap: 18px; max-width: 340px; }
-  .timeline::before { left: 97px; right: auto; top: 30px; bottom: 30px; width: 1px; height: auto; }
-  .timeline li { grid-template-columns: 82px 32px 1fr; align-items: center; text-align: left; justify-items: start; padding: 0; }
-  .timeline .pic { height: 70px; width: 82px; place-items: center; }
-  .timeline .pic img { max-height: 66px; }
-  .timeline .dot { margin: 0 0 0 1px; }
+  .timeline li { grid-template-columns: 92px 26px 1fr; }
+  .timeline::before { left: 104px; }
+  .tl-time { width: 92px; font-size: .92rem; }
+  .timeline li.last .tl-time { font-size: .84rem; letter-spacing: -.01em; }
+  .tl-what { font-size: 1rem; }
+  .tl-note { font-size: .85rem; }
+  .tl-ico { width: 40px; height: 34px; }
   .count { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; width: 100%; }
   .count b { font-size: 1.9rem; }
   .when-card { grid-template-columns: 1fr; gap: 10px; text-align: center; }
@@ -485,23 +489,43 @@ footer.site .wrap { padding-block: 48px 72px; }
 <section class="band alt" id="schedule">
   <div class="wrap center">
     <h2>Wedding Day</h2>
-    <p class="sub-th">กำหนดการ</p>
+    <p class="sub-th">ลำดับพิธีการ · เสาร์ที่ 13 กุมภาพันธ์ 2570</p>
     <hr class="rule">
     <ol class="timeline">
       <li>
-        <span class="pic"><img src="images/ico-khanmak.webp" width="135" height="140" alt=""></span>
+        <span class="tl-time">07.50 น.</span>
         <span class="dot" aria-hidden="true"></span>
-        <span><span class="tl-time">09.09 น.</span><br><span class="tl-what">พิธีแห่ขันหมาก</span></span>
+        <span class="tl-body"><span class="tl-what">ตั้งขบวนขันหมาก<span class="tl-note">เจ้าบ่าวและญาติพร้อมกันเพื่อร่วมขบวน</span></span><span></span></span>
       </li>
       <li>
-        <span class="pic"><img src="images/ico-wrist.webp" width="150" height="120" alt=""></span>
+        <span class="tl-time">08.09 น.</span>
         <span class="dot" aria-hidden="true"></span>
-        <span><span class="tl-time">10.20 น.</span><br><span class="tl-what">พิธีผูกข้อไม้ข้อมือ</span></span>
+        <span class="tl-body"><span class="tl-what">แห่ขันหมาก (ฤกษ์)<span class="tl-note">ผ่านประตูเงิน ประตูทอง ประตูชัย</span></span><img class="tl-ico" src="images/ico-khanmak.webp" alt="" loading="lazy"></span>
       </li>
       <li>
-        <span class="pic"><img src="images/ico-meal.webp" width="115" height="105" alt=""></span>
+        <span class="tl-time">08.39 น.</span>
         <span class="dot" aria-hidden="true"></span>
-        <span><span class="tl-time">12.00 น.</span><br><span class="tl-what">รับประทานอาหาร</span></span>
+        <span class="tl-body"><span class="tl-what">พิธีสู่ขอ · สวมแหวน<span class="tl-note">ปูเรียงสินสอด คล้องมาลัย สวมมงคลแฝด</span></span><span></span></span>
+      </li>
+      <li>
+        <span class="tl-time">09.09 น.</span>
+        <span class="dot" aria-hidden="true"></span>
+        <span class="tl-body"><span class="tl-what">พิธีบายศรีสู่ขวัญ<span class="tl-note">ร่วมผูกข้อไม้ข้อมืออวยพรบ่าวสาว</span></span><img class="tl-ico" src="images/ico-wrist.webp" alt="" loading="lazy"></span>
+      </li>
+      <li>
+        <span class="tl-time">10.00 น.</span>
+        <span class="dot" aria-hidden="true"></span>
+        <span class="tl-body"><span class="tl-what">รับประทานอาหาร<span class="tl-note">เสิร์ฟอาหารแบบออเดิร์ฟ</span></span><img class="tl-ico" src="images/ico-meal.webp" alt="" loading="lazy"></span>
+      </li>
+      <li>
+        <span class="tl-time">11.00 น.</span>
+        <span class="dot" aria-hidden="true"></span>
+        <span class="tl-body"><span class="tl-what">เปิดตัวบ่าวสาว<span class="tl-note">โยนช่อดอกไม้ · ขอบคุณแขก</span></span><span></span></span>
+      </li>
+      <li class="last">
+        <span class="tl-time">11.30–14.30</span>
+        <span class="dot" aria-hidden="true"></span>
+        <span class="tl-body"><span class="tl-what">ถ่ายภาพกับบ่าวสาว · ดนตรี<span class="tl-note">เจ้าบ่าวเจ้าสาวถ่ายภาพกับแขก</span></span><span></span></span>
       </li>
     </ol>
   </div>
@@ -767,7 +791,7 @@ var RSVP_ENDPOINT = 'https://script.google.com/macros/s/AKfycbx0JkLQeYfKkWyp0au0
   });
 
   /* ---------------- countdown ---------------- */
-  var target = Date.parse('2027-02-13T09:09:00+07:00');
+  var target = Date.parse('2027-02-13T07:50:00+07:00');
   var cd = ['d', 'h', 'm', 's'].map(function (k) { return $('cd-' + k); });
   function pad(n) { return n < 10 ? '0' + n : String(n); }
   (function tick() {
