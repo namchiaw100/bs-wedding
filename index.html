@@ -83,19 +83,16 @@ h2 { font-size: clamp(2.1rem, 5vw, 2.8rem); }
 .heart-rule svg { width: 14px; height: 14px; color: var(--rose); }
 
 /* ---------- Hero: photo + music player ---------- */
-.hero { position: relative; height: clamp(600px, 92vh, 900px); background: var(--night); color: var(--white); overflow: hidden; }
-.hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; }
-.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,24,21,.35) 0%, rgba(20,24,21,0) 26%, rgba(20,24,21,.05) 48%, rgba(20,24,21,.72) 100%); }
+.hero { position: relative; background: var(--night); color: var(--white); overflow: hidden; display: grid; justify-items: center; isolation: isolate; }
+/* ภาพหน้าแรกมีชื่อและวันที่อยู่ในภาพแล้ว: แสดงเต็มภาพไม่ตัด ด้านข้างเติมด้วยภาพเดียวกันแบบเบลอ */
+.hero::before { content: ""; position: absolute; inset: -40px; z-index: -1; background: url(images/hero-photo.webp) center / cover no-repeat; filter: blur(26px) brightness(.5); }
+.hero > img { display: block; width: min(100%, max(340px, calc((100vh - 230px) * 1056 / 1489))); height: auto; box-shadow: 0 10px 40px rgba(0,0,0,.35); }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .hero-inner {
-  position: absolute; inset: 0; z-index: 1; display: grid; align-content: space-between; justify-items: center; text-align: center;
-  padding: calc(28px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) calc(22px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+  position: relative; width: 100%; z-index: 1; display: grid; justify-items: center; text-align: center;
+  padding: 14px max(16px, env(safe-area-inset-right, 0px)) calc(22px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
 }
-.hero-top { display: grid; justify-items: center; gap: 4px; }
-.hero-top .caps { color: var(--white); font-size: .78rem; letter-spacing: .4em; text-shadow: 0 1px 8px rgba(0,0,0,.35); }
 .hero-bottom { display: grid; justify-items: center; gap: 6px; width: min(100%, 520px); }
-.hero h1 { color: var(--white); font-weight: 300; font-size: clamp(2.6rem, 8.4vw, 4.6rem); letter-spacing: .04em; text-transform: uppercase; text-shadow: 0 2px 18px rgba(0,0,0,.35); line-height: 1; }
-.hero h1 .amp { font-style: italic; text-transform: none; font-weight: 400; padding-inline: .1em; }
-.hero .married { font-family: var(--script); font-size: clamp(2.3rem, 7vw, 3.2rem); color: var(--cream); margin-top: -.05em; text-shadow: 0 1px 10px rgba(0,0,0,.4); }
 
 .player { width: 100%; display: grid; gap: 8px; margin-top: 6px; }
 .song-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: .86rem; color: rgba(255,255,255,.85); }
@@ -463,14 +460,10 @@ footer.site .wrap { padding-block: 48px 72px; }
 
 <!-- ============ HERO + PLAYER ============ -->
 <header class="hero" id="top">
-  <img src="images/hero-wide.webp" width="1240" height="1000" alt="บงกชและศุภกรจับมือกันเดินบนสนามหญ้า หน้าภูเขา">
+  <img src="images/hero-photo.webp" width="1056" height="1489" alt="Suphakorn and Bongkoch — We invite you to join our wedding 13 | 02 | 2027 บ่าวสาวจับมือกันเดินบนสนามหญ้าหน้าภูเขา">
   <div class="hero-inner">
-    <div class="hero-top">
-      <p class="caps">The wedding of</p>
-    </div>
     <div class="hero-bottom">
-      <h1>Bongkoch <span class="amp">&amp;</span> Suphakorn</h1>
-      <p class="married">are getting married</p>
+      <h1 class="sr-only">Bongkoch &amp; Suphakorn are getting married</h1>
 
       <div class="player" id="player" aria-label="เครื่องเล่นเพลง">
         <div class="song-meta"><b>ดาวหางฮัลเลย์</b><span>fellow fellow</span></div>
