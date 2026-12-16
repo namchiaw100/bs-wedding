@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="th">
+<html class="env-lock" lang="th">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -316,6 +316,49 @@ h2 { font-size: clamp(2.1rem, 5vw, 2.8rem); }
 .btn-soft { background: var(--moss); color: var(--paper); border: 1px solid var(--moss); }
 .btn-soft:hover { background: #5B6859; transform: translateY(-1px); }
 
+
+/* ---------- Envelope opener ---------- */
+html.env-lock, html.env-lock body { overflow: hidden; }
+.opener { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; align-content: center; gap: 26px; padding: 24px 16px;
+  background: radial-gradient(120% 80% at 50% 30%, var(--paper) 0%, var(--paper-2) 55%, var(--mist) 100%); transition: opacity .8s ease, visibility .8s; }
+.opener.gone { opacity: 0; visibility: hidden; pointer-events: none; }
+.opener .sprig { opacity: .55; }
+.op-top { text-align: center; display: grid; gap: 6px; color: var(--ink); }
+.op-top .caps { font-size: .78rem; letter-spacing: .36em; color: var(--moss); }
+.op-top .names { font-family: var(--script); font-size: clamp(2.6rem, 11vw, 3.6rem); line-height: 1; color: var(--forest); }
+.op-top .date { font-family: var(--display); letter-spacing: .3em; font-size: .95rem; }
+.env { position: relative; width: min(84vw, 400px); aspect-ratio: 1.42; cursor: pointer; border: 0; padding: 0; background: none; perspective: 1400px; -webkit-tap-highlight-color: transparent; }
+.env:focus-visible { outline: 2px solid var(--forest); outline-offset: 8px; border-radius: 8px; }
+.env-back, .env-front, .env-flap, .env-card { position: absolute; left: 0; right: 0; }
+.env-back { inset: 0; background: #8FA68E; border-radius: 6px; box-shadow: 0 18px 40px rgba(31,38,33,.25); }
+.env-card { left: 6%; right: 6%; top: 8%; height: 84%; background: var(--paper); border-radius: 4px; display: grid; place-items: center; align-content: center; gap: 4px; text-align: center; color: var(--ink);
+  box-shadow: 0 2px 8px rgba(0,0,0,.12); transition: transform 1s cubic-bezier(.2,.7,.2,1) .55s; z-index: 1; }
+.env-card img { width: 34%; height: auto; }
+.env-card .caps { font-size: .62rem; letter-spacing: .3em; }
+.env-card .script { font-size: clamp(1.4rem, 6vw, 1.9rem); color: var(--forest); }
+.env-front { inset: 0; z-index: 2; border-radius: 6px; overflow: hidden; pointer-events: none; }
+.env-front::before, .env-front::after { content: ""; position: absolute; inset: 0; }
+.env-front::before { background: #A3B8A2; clip-path: polygon(0 0, 50% 54%, 0 100%); }
+.env-front::after { background: linear-gradient(#B4C7B3, #A9BEA8); clip-path: polygon(100% 0, 50% 54%, 0 100%, 100% 100%); }
+.env-flap { top: 0; height: 60%; z-index: 3; transform-origin: 50% 0; transition: transform .7s ease-in-out, z-index 0s .35s; }
+.env-flap::before { content: ""; position: absolute; inset: 0; background: linear-gradient(#97AE96, #869D85); clip-path: polygon(0 0, 100% 0, 50% 100%); filter: drop-shadow(0 2px 2px rgba(0,0,0,.15)); }
+.seal { position: absolute; left: 50%; top: 100%; width: 60px; height: 60px; margin: -34px 0 0 -30px; border-radius: 50%; display: grid; place-items: center;
+  background: radial-gradient(circle at 35% 30%, #C4594A, var(--brick, #A2402F) 60%, #7E2E22); box-shadow: 0 3px 8px rgba(0,0,0,.3), inset 0 0 0 4px rgba(255,255,255,.08);
+  color: #F6E6DA; font-family: var(--display); font-size: 1.15rem; font-weight: 600; letter-spacing: .02em; transition: opacity .3s; }
+.op-tap { font-size: .95rem; color: var(--forest); display: inline-flex; gap: 8px; align-items: center; animation: tapPulse 1.8s ease-in-out infinite; }
+@keyframes tapPulse { 50% { opacity: .45; } }
+.opener.open .seal { opacity: 0; }
+.op-top { transition: opacity .4s; }
+.opener.open .op-top { opacity: 0; }
+.opener.open .env-flap { transform: rotateX(180deg); z-index: 0; }
+.opener.open .env-card { transform: translateY(-46%); z-index: 2; }
+.opener.open .env-front { z-index: 3; }
+.opener.open .op-tap { animation: none; opacity: 0; transition: opacity .3s; }
+@media (prefers-reduced-motion: reduce) {
+  .env-flap, .env-card, .opener { transition-duration: .01s; transition-delay: 0s; }
+  .op-tap { animation: none; }
+}
+
 /* ---------- Footer ---------- */
 footer.site .wrap { padding-block: 48px 72px; }
 .foot-mono { width: 96px; height: auto; opacity: .9; }
@@ -384,6 +427,28 @@ footer.site .wrap { padding-block: 48px 72px; }
 </svg>
 
 <audio id="song" src="music/song.mp3" preload="auto"></audio>
+
+<!-- ============ ENVELOPE OPENER ============ -->
+<div class="opener" id="opener">
+  <span class="sprig" style="left:-14px;top:-14px;width:130px;height:130px;transform:rotate(180deg) scaleX(-1)" aria-hidden="true"><svg><use href="#sprig"/></svg></span>
+  <span class="sprig" style="right:-14px;bottom:-14px;width:130px;height:130px" aria-hidden="true"><svg><use href="#sprig"/></svg></span>
+  <div class="op-top">
+    <span class="caps">The wedding of</span>
+    <span class="names">Bongkoch &amp; Suphakorn</span>
+    <span class="date">13 · 02 · 2027</span>
+  </div>
+  <button class="env" id="env" type="button" aria-label="เปิดซองการ์ดเชิญ">
+    <span class="env-back"></span>
+    <span class="env-card" aria-hidden="true">
+      <img src="images/monogram.webp" width="380" height="300" alt="">
+      <span class="caps">You are invited</span>
+      <span class="script">With love, B &amp; S</span>
+    </span>
+    <span class="env-front"></span>
+    <span class="env-flap"><span class="seal" aria-hidden="true">B♥S</span></span>
+  </button>
+  <p class="op-tap">แตะที่ซองเพื่อเปิดการ์ด ♪</p>
+</div>
 
 <!-- ============ HERO + PLAYER ============ -->
 <header class="hero" id="top">
@@ -837,7 +902,7 @@ var RSVP_ENDPOINT = 'https://script.google.com/macros/s/AKfycbx0JkLQeYfKkWyp0au0
   function arm() { GESTURES.forEach(function (g) { document.addEventListener(g, onFirstGesture, true); }); }
   function disarm() { GESTURES.forEach(function (g) { document.removeEventListener(g, onFirstGesture, true); }); }
   arm();
-  play().then(function (ok) {
+  if (!document.getElementById('opener')) play().then(function (ok) {
     if (ok) { disarm(); return; }
     if (songOk) $('hint').innerHTML = 'แตะที่ใดก็ได้บนหน้าจอ เพลงจะเริ่มเล่นทันที ♪';
   });
@@ -1124,6 +1189,26 @@ var RSVP_ENDPOINT = 'https://script.google.com/macros/s/AKfycbx0JkLQeYfKkWyp0au0
     form.reset(); slipData = null; $g('slip-prev').hidden = true; $g('slip-ph').hidden = false;
     $g('gift-thanks').hidden = true; form.hidden = false;
   });
+})();
+
+/* ---------------- Envelope opener: แตะเปิดซอง → เข้าการ์ด (การแตะนี้ทำให้เพลงเริ่มเล่นด้วย) ---------------- */
+(function () {
+  var op = document.getElementById('opener'), env = document.getElementById('env');
+  if (!op) return;
+  var root = document.documentElement;
+  root.classList.add('env-lock');
+  window.scrollTo(0, 0);
+  var opened = false;
+  function openEnv() {
+    if (opened) return; opened = true;
+    op.classList.add('open');
+    var quick = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    setTimeout(function () {
+      op.classList.add('gone'); root.classList.remove('env-lock');
+      setTimeout(function () { op.remove(); }, 900);
+    }, quick ? 150 : 1900);
+  }
+  op.addEventListener('click', openEnv);
 })();
 </script>
 </body>
