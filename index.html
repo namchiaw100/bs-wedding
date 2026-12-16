@@ -328,27 +328,25 @@ html.env-lock, html.env-lock body { overflow: hidden; }
 .op-top .names { font-family: var(--display); font-weight: 500; font-size: clamp(2rem, 8.5vw, 3rem); line-height: 1.15; letter-spacing: .06em; color: var(--forest); display: grid; justify-items: center; }
 .op-top .names i { font-style: italic; font-weight: 400; font-size: .7em; color: var(--rose); line-height: 1.1; }
 .op-top .date { font-family: var(--display); font-weight: 600; letter-spacing: .3em; font-size: 1.05rem; font-variant-numeric: lining-nums; color: var(--ink); }
-.env { position: relative; width: min(84vw, 400px); aspect-ratio: 1.42; cursor: pointer; border: 0; padding: 0; background: none; perspective: 1400px; -webkit-tap-highlight-color: transparent; }
+.env { position: relative; width: min(88vw, 440px); aspect-ratio: 1155 / 756; cursor: pointer; border: 0; padding: 0; background: none; perspective: 1400px; -webkit-tap-highlight-color: transparent; }
 .env:focus-visible { outline: 2px solid var(--forest); outline-offset: 8px; border-radius: 8px; }
 .env-back, .env-front, .env-flap, .env-card { position: absolute; left: 0; right: 0; }
-.env-back { inset: 0; background: #8FA68E; border-radius: 6px; box-shadow: 0 18px 40px rgba(31,38,33,.25); }
-.env-card { left: 6%; right: 6%; top: 8%; height: 84%; background: var(--paper); border-radius: 4px; display: grid; place-items: center; align-content: center; gap: 4px; text-align: center; color: var(--ink);
+.env-back { inset: 0; background: #E6D7C1; border-radius: 3px; box-shadow: 0 18px 40px rgba(78,64,59,.22), 0 2px 6px rgba(78,64,59,.12); }
+.env-card { left: 6%; right: 6%; top: 8%; height: 84%; background: var(--paper); border-radius: 3px; display: grid; place-items: center; align-content: center; gap: 4px; text-align: center; color: var(--ink);
   box-shadow: 0 2px 8px rgba(0,0,0,.12); transition: transform 1s cubic-bezier(.2,.7,.2,1) .55s; z-index: 1; }
 .env-card img { width: 34%; height: auto; }
 .env-card .caps { font-size: .62rem; letter-spacing: .3em; }
 .env-card .script { font-family: var(--display); font-style: italic; font-weight: 500; font-size: clamp(1.2rem, 5vw, 1.6rem); line-height: 1.2; color: var(--forest); }
-.env-front { inset: 0; z-index: 2; border-radius: 6px; overflow: hidden; pointer-events: none; }
-.env-front::before, .env-front::after { content: ""; position: absolute; inset: 0; }
-.env-front::before { background: #A3B8A2; clip-path: polygon(0 0, 50% 54%, 0 100%); }
-.env-front::after { background: linear-gradient(#B4C7B3, #A9BEA8); clip-path: polygon(100% 0, 50% 54%, 0 100%, 100% 100%); }
-.env-flap { top: 0; height: 60%; z-index: 3; transform-origin: 50% 0; transition: transform .7s ease-in-out, z-index 0s .35s; }
-.env-flap::before { content: ""; position: absolute; inset: 0; background: linear-gradient(#97AE96, #869D85); clip-path: polygon(0 0, 100% 0, 50% 100%); filter: drop-shadow(0 2px 2px rgba(0,0,0,.15)); }
-.seal { position: absolute; left: 50%; top: 100%; width: 60px; height: 60px; margin: -34px 0 0 -30px; border-radius: 50%; display: grid; place-items: center;
-  background: radial-gradient(circle at 35% 30%, #C4594A, var(--brick, #A2402F) 60%, #7E2E22); box-shadow: 0 3px 8px rgba(0,0,0,.3), inset 0 0 0 4px rgba(255,255,255,.08);
-  color: #F6E6DA; font-family: var(--display); font-size: 1.15rem; font-weight: 600; letter-spacing: .02em; transition: opacity .3s; }
+/* ใช้ภาพซองจริง: ตัดเป็นตัวซอง (ด้านหน้า) กับฝาซอง ตราครั่งแยกเป็นสองท่อนตอนเปิด */
+.env-front { inset: 0; z-index: 2; pointer-events: none; background: url(images/envelope.webp) center / 100% 100% no-repeat;
+  clip-path: polygon(0 17.2%, 50.2% 73.1%, 100% 14.7%, 100% 100%, 0 100%); }
+.env-flap { inset: 0; z-index: 3; transform-origin: 50% 0; transform-style: preserve-3d; transition: transform .75s ease-in-out, z-index 0s .38s; }
+.env-flap .face, .env-flap .inner { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  clip-path: polygon(0 0, 100% 0, 100% 14.7%, 50.2% 73.1%, 0 17.2%); }
+.env-flap .face { background: url(images/envelope.webp) center / 100% 100% no-repeat; }
+.env-flap .inner { background: linear-gradient(#EFE4D2, #E3D3BC); transform: rotateY(180deg); }
 .op-tap { font-size: .95rem; color: var(--forest); display: inline-flex; gap: 8px; align-items: center; animation: tapPulse 1.8s ease-in-out infinite; }
 @keyframes tapPulse { 50% { opacity: .45; } }
-.opener.open .seal { opacity: 0; }
 .op-top { transition: opacity .4s; }
 .opener.open .op-top { opacity: 0; }
 .opener.open .env-flap { transform: rotateX(180deg); z-index: 0; }
@@ -446,7 +444,7 @@ footer.site .wrap { padding-block: 48px 72px; }
       <span class="script">With love, B &amp; S</span>
     </span>
     <span class="env-front"></span>
-    <span class="env-flap"><span class="seal" aria-hidden="true">B♥S</span></span>
+    <span class="env-flap"><span class="face"></span><span class="inner"></span></span>
   </button>
   <p class="op-tap">แตะที่ซองเพื่อเปิดการ์ด ♪</p>
 </div>
