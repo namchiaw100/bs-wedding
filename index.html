@@ -85,8 +85,23 @@ h2 { font-size: clamp(2.1rem, 5vw, 2.8rem); }
 /* ---------- Hero: photo + music player ---------- */
 .hero { position: relative; background: var(--night); color: var(--white); overflow: hidden; display: grid; justify-items: center; isolation: isolate; }
 /* ภาพหน้าแรกมีชื่อและวันที่อยู่ในภาพแล้ว: แสดงเต็มภาพไม่ตัด ด้านข้างเติมด้วยภาพเดียวกันแบบเบลอ */
-.hero::before { content: ""; position: absolute; inset: -40px; z-index: -1; background: url(images/hero-photo.webp) center / cover no-repeat; filter: blur(26px) brightness(.5); }
-.hero > img { display: block; width: min(100%, max(340px, calc((100vh - 230px) * 1056 / 1489))); height: auto; box-shadow: 0 10px 40px rgba(0,0,0,.35); }
+.hero { background: radial-gradient(120% 90% at 30% 20%, #34413A 0%, var(--night) 70%); }
+.hero > img { display: block; width: 100%; height: auto; }
+.hero-label { display: none; }
+@media (min-width: 900px) {
+  /* จอคอม: ภาพซ้าย เครื่องเล่นเพลงขวา */
+  .hero { grid-template-columns: auto minmax(340px, 440px); justify-content: center; align-items: center; column-gap: clamp(40px, 6vw, 88px);
+    min-height: min(100vh, 980px); padding: 40px 32px; }
+  .hero > img { width: auto; height: min(calc(100vh - 80px), 900px); border-radius: 6px; box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+  .hero-inner { padding: 0; }
+  .hero-bottom { width: 100%; justify-items: stretch; gap: 10px; }
+  .hero-label { display: grid; gap: 10px; justify-items: center; text-align: center; margin-bottom: 18px; }
+  .hero-label .caps { color: var(--cream); font-size: .8rem; letter-spacing: .4em; opacity: .85; }
+  .hero-label .ttl { font-family: var(--display); font-weight: 400; font-size: 2.6rem; line-height: 1.1; color: var(--white); letter-spacing: .03em; }
+  .hero-label .ttl i { color: #E7B9AE; font-weight: 400; }
+  .hero-label .rule { background: var(--cream); opacity: .5; }
+  .hero-label .date { font-family: var(--body); font-weight: 500; letter-spacing: .25em; font-size: 1rem; color: var(--cream); }
+}
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .hero-inner {
   position: relative; width: 100%; z-index: 1; display: grid; justify-items: center; text-align: center;
@@ -464,6 +479,12 @@ footer.site .wrap { padding-block: 48px 72px; }
   <div class="hero-inner">
     <div class="hero-bottom">
       <h1 class="sr-only">Bongkoch &amp; Suphakorn are getting married</h1>
+      <div class="hero-label" aria-hidden="true">
+        <span class="caps">Wedding Day</span>
+        <span class="ttl">Suphakorn <i>&amp;</i> Bongkoch</span>
+        <hr class="rule">
+        <span class="date">13 · 02 · 2027</span>
+      </div>
 
       <div class="player" id="player" aria-label="เครื่องเล่นเพลง">
         <div class="song-meta"><b>ดาวหางฮัลเลย์</b><span>fellow fellow</span></div>
