@@ -335,11 +335,14 @@ html.env-lock, html.env-lock body { overflow: hidden; }
     -webkit-mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent); }
 }
 .op-photo { position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; padding: 24px 16px; pointer-events: none; opacity: 0; }
-.op-photo img { width: auto; height: auto; max-height: min(82vh, 760px); max-width: 88vw; background: #FFFDF9; padding: 8px; border-radius: 4px;
+.op-photo img { justify-self: center; width: auto; height: auto; max-height: min(74vh, 700px); max-width: 88vw; background: #FFFDF9; padding: 8px; border-radius: 4px;
   box-shadow: 0 24px 60px rgba(31,38,33,.35); transform: translateY(6%) scale(.55); transition: transform .9s cubic-bezier(.2,.7,.2,1); }
-.opener.reveal .op-photo { opacity: 1; transition: opacity .5s; pointer-events: auto; cursor: pointer; }
-.opener.reveal .op-photo img { transform: none; }
-.opener.reveal .env, .opener.reveal .op-top, .opener.reveal .op-tap { opacity: 0; transition: opacity .4s; }
+.opener.show-photo .op-photo { opacity: 1; transition: opacity .5s; pointer-events: auto; cursor: pointer; }
+.opener.show-photo .op-photo img { transform: none; }
+.op-photo { grid-template-rows: auto auto; align-content: center; gap: 14px; }
+.op-skip { justify-self: center; font-size: .92rem; color: var(--forest); padding: 7px 20px; border: 1px solid var(--forest); border-radius: 999px; background: rgba(255,255,255,.7); opacity: 0; transition: opacity .5s 1.2s; }
+.opener.show-photo .op-skip { opacity: 1; }
+.opener.show-photo .env, .opener.show-photo .op-top, .opener.show-photo .op-tap { opacity: 0; transition: opacity .4s; }
 .opener.gone { opacity: 0; visibility: hidden; pointer-events: none; }
 .opener .sprig { opacity: .55; }
 .op-top { text-align: center; display: grid; gap: 6px; color: var(--ink); }
@@ -506,7 +509,7 @@ footer.site .wrap { padding-block: 48px 72px; }
     <span class="env-flap"><span class="face"></span><span class="inner"></span></span>
   </button>
   <p class="op-tap">แตะที่ซองเพื่อเปิดการ์ด ♪</p>
-  <div class="op-photo" aria-hidden="true"><img src="images/env-photo.webp" width="1000" height="1501" alt=""></div>
+  <div class="op-photo" aria-hidden="true"><img src="images/env-photo.webp" width="1000" height="1501" alt=""><span class="op-skip">แตะเพื่อเข้าสู่การ์ด ›</span></div>
 </div>
 
 <!-- ============ HERO + PLAYER ============ -->
@@ -1267,14 +1270,14 @@ var RSVP_ENDPOINT = 'https://script.google.com/macros/s/AKfycbx0JkLQeYfKkWyp0au0
     setTimeout(function () { op.remove(); }, 900);
   }
   function openEnv() {
-    if (opened) { if (op.classList.contains('reveal')) finish(); return; }
+    if (opened) { if (op.classList.contains('show-photo')) finish(); return; }
     opened = true;
     op.classList.add('open');
     var quick = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (quick) { setTimeout(finish, 150); return; }
     /* ซองเปิด → ภาพเลื่อนขึ้น → ภาพขยายเต็มให้เห็นทั้งภาพ → เข้าการ์ด (แตะภาพเพื่อข้ามได้) */
-    setTimeout(function () { op.classList.add('reveal'); }, 1500);
-    setTimeout(finish, 4300);
+    setTimeout(function () { op.classList.add('show-photo'); }, 1500);
+    setTimeout(finish, 8000);
   }
   op.addEventListener('click', openEnv);
 })();
