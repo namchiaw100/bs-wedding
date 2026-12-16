@@ -325,9 +325,10 @@ html.env-lock, html.env-lock body { overflow: hidden; }
 .opener .sprig { opacity: .55; }
 .op-top { text-align: center; display: grid; gap: 6px; color: var(--ink); }
 .op-top .caps { font-size: .78rem; letter-spacing: .36em; color: var(--moss); }
-.op-top .names { font-family: var(--display); font-weight: 500; font-size: clamp(2rem, 8.5vw, 3rem); line-height: 1.15; letter-spacing: .06em; color: var(--forest); display: grid; justify-items: center; }
-.op-top .names i { font-style: italic; font-weight: 400; font-size: .7em; color: var(--rose); line-height: 1.1; }
-.op-top .date { font-family: var(--display); font-weight: 600; letter-spacing: .3em; font-size: 1.05rem; font-variant-numeric: lining-nums; color: var(--ink); }
+.op-top { justify-items: center; }
+.op-top .caps { font-size: .9rem; letter-spacing: .4em; }
+.op-logo { width: clamp(150px, 42vw, 210px); height: auto; margin: 2px 0 4px; }
+.op-top .date { font-family: var(--body); font-weight: 500; letter-spacing: .22em; font-size: 1.05rem; font-variant-numeric: tabular-nums; color: var(--ink); }
 .env { position: relative; width: min(88vw, 440px); aspect-ratio: 1155 / 756; cursor: pointer; border: 0; padding: 0; background: none; perspective: 1400px; -webkit-tap-highlight-color: transparent; }
 .env:focus-visible { outline: 2px solid var(--forest); outline-offset: 8px; border-radius: 8px; }
 .env-back, .env-front, .env-flap, .env-card { position: absolute; left: 0; right: 0; }
@@ -345,7 +346,7 @@ html.env-lock, html.env-lock body { overflow: hidden; }
   clip-path: polygon(0 0, 100% 0, 100% 14.7%, 50.2% 73.1%, 0 17.2%); }
 .env-flap .face { background: url(images/envelope.webp) center / 100% 100% no-repeat; }
 .env-flap .inner { background: linear-gradient(#EFE4D2, #E3D3BC); transform: rotateY(180deg); }
-.op-tap { font-size: .95rem; color: var(--forest); display: inline-flex; gap: 8px; align-items: center; animation: tapPulse 1.8s ease-in-out infinite; }
+.op-tap { font-size: .95rem; color: var(--forest); display: inline-flex; gap: 8px; align-items: center; padding: 8px 22px; border: 1px solid var(--forest); border-radius: 999px; background: rgba(255,255,255,.55); animation: tapPulse 1.8s ease-in-out infinite; }
 @keyframes tapPulse { 50% { opacity: .45; } }
 .op-top { transition: opacity .4s; }
 .opener.open .op-top { opacity: 0; }
@@ -432,8 +433,8 @@ footer.site .wrap { padding-block: 48px 72px; }
   <span class="sprig" style="left:-14px;top:-14px;width:130px;height:130px;transform:rotate(180deg) scaleX(-1)" aria-hidden="true"><svg><use href="#sprig"/></svg></span>
   <span class="sprig" style="right:-14px;bottom:-14px;width:130px;height:130px" aria-hidden="true"><svg><use href="#sprig"/></svg></span>
   <div class="op-top">
-    <span class="caps">The wedding of</span>
-    <span class="names">BONGKOCH <i>&amp;</i> SUPHAKORN</span>
+    <span class="caps">Wedding Day</span>
+    <img class="op-logo" src="images/monogram.webp" width="380" height="300" alt="B♥S Bongkoch &amp; Suphakorn">
     <span class="date">13 · 02 · 2027</span>
   </div>
   <button class="env" id="env" type="button" aria-label="เปิดซองการ์ดเชิญ">
