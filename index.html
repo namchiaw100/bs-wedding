@@ -223,7 +223,8 @@ h2 { font-size: clamp(2.1rem, 5vw, 2.8rem); }
 .slider { position: relative; width: 100%; max-width: 620px; margin-top: 18px; }
 .slides { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; scrollbar-width: none; border-radius: 3px; }
 .slides::-webkit-scrollbar { display: none; }
-.slides img { flex: 0 0 100%; width: 100%; height: auto; aspect-ratio: 900 / 1269; object-fit: contain; scroll-snap-align: center; scroll-snap-stop: always; background: #2B332E; }
+.slides img { flex: 0 0 100%; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; scroll-snap-align: center; scroll-snap-stop: always; background: #2B332E; }
+.slides img.wide { object-fit: contain; }
 .slide-count { font-size: .85rem; letter-spacing: .12em; color: var(--cream); opacity: .85; margin-top: 12px; font-variant-numeric: tabular-nums; }
 .slide-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgba(31,38,33,.45); color: var(--paper); font-size: 1.4rem; line-height: 1; cursor: pointer; display: grid; place-items: center; transition: opacity .2s; }
 .slide-nav.prev { left: 10px; } .slide-nav.next { right: 10px; }
@@ -685,34 +686,31 @@ footer.site .wrap { padding-block: 48px 72px; }
     <p class="tag">OUR MOMENTS</p>
     <div class="slider" aria-roledescription="carousel" aria-label="แกลเลอรีภาพ">
       <div class="slides" id="slides">
-        <img src="images/card-hand.webp" width="900" height="1269" alt="Suphakorn and Bongkoch จับมือกันเดินหน้าภูเขา" loading="lazy">
-        <img src="images/card-lift.webp" width="900" height="1269" alt="Bongkoch and Suphakorn เจ้าบ่าวอุ้มเจ้าสาว" loading="lazy">
-        <img src="images/card-veil.webp" width="900" height="1269" alt="ภาพคู่ใต้ผ้าคลุม 13.02.2027 Hi Creek Resort" loading="lazy">
-        <img src="images/photo-01.webp" width="934" height="1400" alt="ภาพคู่บ่าวสาว 1" loading="lazy" decoding="async">
-        <img src="images/photo-02.webp" width="1400" height="933" alt="ภาพคู่บ่าวสาว 2" loading="lazy" decoding="async">
+        <img src="images/photo-05.webp" width="923" height="1400" alt="ภาพคู่บ่าวสาว 1" loading="lazy" decoding="async">
+        <img src="images/photo-06.webp" width="933" height="1400" alt="ภาพคู่บ่าวสาว 2" loading="lazy" decoding="async">
         <img src="images/photo-03.webp" width="934" height="1400" alt="ภาพคู่บ่าวสาว 3" loading="lazy" decoding="async">
-        <img src="images/photo-04.webp" width="1400" height="933" alt="ภาพคู่บ่าวสาว 4" loading="lazy" decoding="async">
-        <img src="images/photo-05.webp" width="923" height="1400" alt="ภาพคู่บ่าวสาว 5" loading="lazy" decoding="async">
-        <img src="images/photo-06.webp" width="933" height="1400" alt="ภาพคู่บ่าวสาว 6" loading="lazy" decoding="async">
-        <img src="images/photo-07.webp" width="1400" height="933" alt="ภาพคู่บ่าวสาว 7" loading="lazy" decoding="async">
-        <img src="images/photo-08.webp" width="1024" height="1366" alt="ภาพคู่บ่าวสาว 8" loading="lazy" decoding="async">
-        <img src="images/photo-09.webp" width="1050" height="1400" alt="ภาพคู่บ่าวสาว 9" loading="lazy" decoding="async">
-        <img src="images/photo-10.webp" width="1050" height="1400" alt="ภาพคู่บ่าวสาว 10" loading="lazy" decoding="async">
-        <img src="images/photo-11.webp" width="1050" height="1400" alt="ภาพคู่บ่าวสาว 11" loading="lazy" decoding="async">
-        <img src="images/photo-12.webp" width="1052" height="1400" alt="ภาพคู่บ่าวสาว 12" loading="lazy" decoding="async">
-        <img src="images/photo-13.webp" width="1050" height="1400" alt="ภาพคู่บ่าวสาว 13" loading="lazy" decoding="async">
-        <img src="images/photo-14.webp" width="991" height="1400" alt="ภาพคู่บ่าวสาว 14" loading="lazy" decoding="async">
-        <img src="images/photo-15.webp" width="934" height="1400" alt="ภาพคู่บ่าวสาว 15" loading="lazy" decoding="async">
-        <img src="images/photo-16.webp" width="934" height="1400" alt="ภาพคู่บ่าวสาว 16" loading="lazy" decoding="async">
-        <img src="images/photo-17.webp" width="934" height="1400" alt="ภาพคู่บ่าวสาว 17" loading="lazy" decoding="async">
-        <img src="images/photo-18.webp" width="934" height="1400" alt="ภาพคู่บ่าวสาว 18" loading="lazy" decoding="async">
-        <img src="images/photo-19.webp" width="934" height="1400" alt="ภาพคู่บ่าวสาว 19" loading="lazy" decoding="async">
-        <img src="images/photo-20.webp" width="934" height="1400" alt="ภาพคู่บ่าวสาว 20" loading="lazy" decoding="async">
+        <img class="wide" src="images/photo-02.webp" width="1400" height="933" alt="ภาพคู่บ่าวสาว 4" loading="lazy" decoding="async">
+        <img class="wide" src="images/photo-07.webp" width="1400" height="933" alt="ภาพคู่บ่าวสาว 5" loading="lazy" decoding="async">
+        <img class="wide" src="images/photo-04.webp" width="1400" height="933" alt="ภาพคู่บ่าวสาว 6" loading="lazy" decoding="async">
+        <img src="images/photo-08.webp" width="1024" height="1366" alt="ภาพคู่บ่าวสาว 7" loading="lazy" decoding="async">
+        <img src="images/photo-09.webp" width="1050" height="1400" alt="ภาพคู่บ่าวสาว 8" loading="lazy" decoding="async">
+        <img src="images/photo-10.webp" width="1050" height="1400" alt="ภาพคู่บ่าวสาว 9" loading="lazy" decoding="async">
+        <img src="images/photo-11.webp" width="1050" height="1400" alt="ภาพคู่บ่าวสาว 10" loading="lazy" decoding="async">
+        <img src="images/photo-12.webp" width="1052" height="1400" alt="ภาพคู่บ่าวสาว 11" loading="lazy" decoding="async">
+        <img src="images/photo-13.webp" width="1050" height="1400" alt="ภาพคู่บ่าวสาว 12" loading="lazy" decoding="async">
+        <img src="images/photo-20.webp" width="934" height="1400" alt="ภาพคู่บ่าวสาว 13" loading="lazy" decoding="async">
+        <img src="images/photo-01.webp" width="934" height="1400" alt="ภาพคู่บ่าวสาว 14" loading="lazy" decoding="async">
+        <img src="images/photo-14.webp" width="991" height="1400" alt="ภาพคู่บ่าวสาว 15" loading="lazy" decoding="async">
+        <img src="images/photo-15.webp" width="934" height="1400" alt="ภาพคู่บ่าวสาว 16" loading="lazy" decoding="async">
+        <img src="images/photo-16.webp" width="934" height="1400" alt="ภาพคู่บ่าวสาว 17" loading="lazy" decoding="async">
+        <img src="images/photo-17.webp" width="934" height="1400" alt="ภาพคู่บ่าวสาว 18" loading="lazy" decoding="async">
+        <img src="images/photo-18.webp" width="934" height="1400" alt="ภาพคู่บ่าวสาว 19" loading="lazy" decoding="async">
+        <img src="images/photo-19.webp" width="934" height="1400" alt="ภาพคู่บ่าวสาว 20" loading="lazy" decoding="async">
       </div>
       <button class="slide-nav prev" type="button" aria-label="ภาพก่อนหน้า">&#8249;</button>
       <button class="slide-nav next" type="button" aria-label="ภาพถัดไป">&#8250;</button>
     </div>
-    <p class="slide-count" id="slide-count" aria-live="polite">1 / 23</p>
+    <p class="slide-count" id="slide-count" aria-live="polite">1 / 20</p>
     <p class="swipe-hint">ปัดซ้ายเพื่อดูภาพถัดไป</p>
   </div>
 </section>
