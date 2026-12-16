@@ -383,6 +383,13 @@ html.env-lock, html.env-lock body { overflow: hidden; }
 }
 
 
+/* ---------- Photo row (Our Wedding) ---------- */
+.photo-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(8px, 2vw, 18px); width: 100%; max-width: 820px; align-items: center; margin-bottom: 18px; }
+.photo-row figure { margin: 0; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 6px; background: #E8E2D6; box-shadow: 0 8px 24px rgba(78,64,59,.12); }
+.photo-row figure.mid { aspect-ratio: 3 / 4.3; }
+.photo-row img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.2s ease; }
+.photo-row figure:hover img { transform: scale(1.04); }
+
 /* ---------- Calendar ---------- */
 .cal { width: min(100%, 340px); background: rgba(255,255,255,.72); border: 1px solid rgba(70,87,74,.15); border-radius: 18px; padding: 18px 18px 16px; box-shadow: 0 10px 30px rgba(70,87,74,.12); display: grid; gap: 2px; }
 .cal-dow { font-family: var(--display); font-weight: 600; letter-spacing: .3em; color: var(--forest); font-size: 1.15rem; }
@@ -596,6 +603,11 @@ footer.site .wrap { padding-block: 48px 72px; }
 <!-- ============ INVITATION + BRIDE & GROOM ============ -->
 <section class="band" id="invite">
   <div class="wrap center">
+    <div class="photo-row" aria-label="ภาพบ่าวสาว">
+      <figure><img src="images/photo-05.webp" width="923" height="1400" alt="เจ้าสาวยิ้มเขินยืนข้างเจ้าบ่าว" loading="lazy"></figure>
+      <figure class="mid"><img src="images/photo-03.webp" width="934" height="1400" alt="เจ้าบ่าวอุ้มเจ้าสาวชูช่อดอกไม้" loading="lazy"></figure>
+      <figure><img src="images/photo-04.webp" width="1400" height="933" alt="บ่าวสาวนั่งคุยกันบนสนามหญ้า" loading="lazy" style="object-position:42% 50%"></figure>
+    </div>
     <h2>Our Wedding</h2>
     <hr class="rule">
     <div class="families">
@@ -1290,7 +1302,7 @@ var RSVP_ENDPOINT = 'https://script.google.com/macros/s/AKfycbx0JkLQeYfKkWyp0au0
     setTimeout(function () { doors.classList.add('done'); }, 2000);
   }
   /* fade-up on scroll */
-  var sel = '.band h2, .band .sub-th, .timeline li, .slider, .trio figure, .when-card, .pair, .families, .swatch, #venue iframe, .gift-card, .form, .wish, .cal';
+  var sel = '.photo-row figure, .band h2, .band .sub-th, .timeline li, .slider, .trio figure, .when-card, .pair, .families, .swatch, #venue iframe, .gift-card, .form, .wish, .cal';
   var els = Array.prototype.slice.call(document.querySelectorAll(sel)).filter(function (el) { return !el.closest('.hero, .opener'); });
   els.forEach(function (el) { el.classList.add('reveal'); });
   if (!('IntersectionObserver' in window)) { els.forEach(function (el) { el.classList.add('in'); }); return; }
