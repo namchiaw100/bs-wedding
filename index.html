@@ -321,15 +321,15 @@ h2 { font-size: clamp(2.1rem, 5vw, 2.8rem); }
 html.env-lock, html.env-lock body { overflow: hidden; }
 .opener { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; align-content: center; gap: 26px; padding: 24px 16px;
   background: radial-gradient(120% 80% at 50% 30%, var(--paper) 0%, var(--paper-2) 55%, var(--mist) 100%); transition: opacity .8s ease, visibility .8s; }
-.opener { background: #F3E6D4 url(images/opener-arch.webp) center / cover no-repeat; isolation: isolate; overflow: hidden; }
+.opener { background: #F3E6D4 url(images/opener-arch-wide.webp) center / cover no-repeat; isolation: isolate; overflow: hidden; }
 .opener .sprig { display: none; }
 .op-top { background: rgba(250,247,242,.8); padding: 12px 28px 14px; border-radius: 16px; box-shadow: 0 4px 18px rgba(78,64,59,.08); }
 @media (max-aspect-ratio: 1/1) {
   /* จอแนวตั้ง: ซุ้มประตูอยู่หลังซองพอดี ด้านบน-ล่างเติมด้วยภาพเดียวกันแบบเบลอ */
   .opener { background: #F3E6D4; }
-  .opener::before { content: ""; position: absolute; inset: -40px; z-index: -2; background: url(images/opener-arch.webp) center / cover no-repeat; filter: blur(16px); opacity: .8; }
+  .opener::before { content: ""; position: absolute; inset: -40px; z-index: -2; background: url(images/opener-arch-wide.webp) center / cover no-repeat; filter: blur(16px); opacity: .8; }
   .opener::after { content: ""; position: absolute; left: 50%; top: 50%; width: 230vw; aspect-ratio: 1672 / 941; transform: translate(-50%, -46%); z-index: -1;
-    background: url(images/opener-arch.webp) center / 100% 100% no-repeat;
+    background: url(images/opener-arch-wide.webp) center / 100% 100% no-repeat;
     -webkit-mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent); }
 }
 .opener.gone { opacity: 0; visibility: hidden; pointer-events: none; }
