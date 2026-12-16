@@ -379,6 +379,45 @@ html.env-lock, html.env-lock body { overflow: hidden; }
   .op-tap { animation: none; }
 }
 
+
+/* ---------- Calendar ---------- */
+.cal { width: min(100%, 340px); background: rgba(255,255,255,.72); border: 1px solid rgba(70,87,74,.15); border-radius: 18px; padding: 18px 18px 16px; box-shadow: 0 10px 30px rgba(70,87,74,.12); display: grid; gap: 2px; }
+.cal-dow { font-family: var(--display); font-weight: 600; letter-spacing: .3em; color: var(--forest); font-size: 1.15rem; }
+.cal-th { font-weight: 500; color: var(--ink); }
+.cal-en { font-family: var(--display); font-style: italic; color: var(--muted); font-size: .95rem; margin-bottom: 8px; }
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px 2px; font-variant-numeric: tabular-nums; }
+.cal-grid .dow { font-size: .72rem; color: var(--moss); font-weight: 500; padding-bottom: 4px; border-bottom: 1px solid rgba(70,87,74,.15); margin-bottom: 4px; }
+.cal-grid .day { font-size: .88rem; color: var(--ink); height: 30px; display: grid; place-items: center; position: relative; }
+.cal-grid .hit svg { position: absolute; left: 50%; top: 50%; width: 34px; height: 34px; margin: -18px 0 0 -17px; color: var(--rose); animation: beat 1.6s ease-in-out infinite; }
+.cal-grid .hit b { position: relative; color: #fff; font-weight: 600; font-size: .82rem; margin-top: -2px; }
+@keyframes beat { 0%,100% { transform: scale(1); } 15% { transform: scale(1.14); } 30% { transform: scale(1); } 45% { transform: scale(1.08); } }
+
+/* ---------- Scroll reveal ---------- */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+.reveal.in { opacity: 1; transform: none; }
+
+/* ---------- Butterflies ---------- */
+.fly { position: absolute; width: 26px; height: 26px; color: var(--moss); opacity: .75; pointer-events: none; z-index: 0; animation: flyPath 14s ease-in-out infinite; }
+.fly svg { width: 100%; height: 100%; }
+.fly .wing { transform-origin: 12px 12px; animation: flap .35s ease-in-out infinite alternate; }
+.fly .wing.r { animation-delay: .05s; }
+@keyframes flap { from { transform: scaleX(1); } to { transform: scaleX(.25); } }
+@keyframes flyPath { 0% { transform: translate(0,0) rotate(-8deg); } 25% { transform: translate(40px,-26px) rotate(6deg); } 50% { transform: translate(80px,6px) rotate(-4deg); } 75% { transform: translate(30px,22px) rotate(8deg); } 100% { transform: translate(0,0) rotate(-8deg); } }
+
+/* ---------- Doors (opening) ---------- */
+.doors { position: fixed; inset: 0; z-index: 1100; pointer-events: none; display: flex; }
+.door { flex: 1; background: linear-gradient(90deg, #A9BEA8, #BFD0BE 60%, #B2C6B1); position: relative; transition: transform 1.3s cubic-bezier(.7,0,.3,1); box-shadow: inset 0 0 60px rgba(70,87,74,.15); }
+.door.l { border-right: 1px solid rgba(70,87,74,.25); }
+.door.r { background: linear-gradient(270deg, #A9BEA8, #BFD0BE 60%, #B2C6B1); }
+.door .half-seal { position: absolute; top: 50%; width: 76px; height: 76px; margin-top: -38px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #C4594A, #A2402F 60%, #7E2E22); box-shadow: 0 3px 10px rgba(0,0,0,.3); color: #F6E6DA; display: grid; place-items: center; font-family: var(--display); font-weight: 600; font-size: 1.2rem; }
+.door.l .half-seal { right: -38px; clip-path: inset(0 50% 0 0); }
+.door.r .half-seal { left: -38px; clip-path: inset(0 0 0 50%); }
+.doors.open .door.l { transform: translateX(-101%); }
+.doors.open .door.r { transform: translateX(101%); }
+.doors.done { display: none; }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } .fly, .fly .wing, .cal-grid .hit svg { animation: none; } .door { transition-duration: .01s; } }
+
 /* ---------- Footer ---------- */
 footer.site .wrap { padding-block: 48px 72px; }
 .foot-mono { width: 96px; height: auto; opacity: .9; }
@@ -449,6 +488,7 @@ footer.site .wrap { padding-block: 48px 72px; }
 <audio id="song" src="music/song.mp3" preload="auto"></audio>
 
 <!-- ============ ENVELOPE OPENER ============ -->
+<div class="doors" id="doors" aria-hidden="true"><div class="door l"><span class="half-seal">B♥S</span></div><div class="door r"><span class="half-seal">B♥S</span></div></div>
 <div class="opener" id="opener">
   <span class="sprig" style="left:-14px;top:-14px;width:130px;height:130px;transform:rotate(180deg) scaleX(-1)" aria-hidden="true"><svg><use href="#sprig"/></svg></span>
   <span class="sprig" style="right:-14px;bottom:-14px;width:130px;height:130px" aria-hidden="true"><svg><use href="#sprig"/></svg></span>
@@ -534,6 +574,12 @@ footer.site .wrap { padding-block: 48px 72px; }
   <div class="wrap center">
     <p class="caps" style="font-size:.8rem;color:var(--muted)">Save the date</p>
     <h2 class="h-th">นับถอยหลังสู่วันสำคัญ</h2>
+    <div class="cal reveal" aria-label="ปฏิทินกุมภาพันธ์ 2570">
+      <p class="cal-dow">SATURDAY</p>
+      <p class="cal-th">เสาร์ที่ 13 กุมภาพันธ์ 2570</p>
+      <p class="cal-en">February 13, 2027</p>
+      <div class="cal-grid"><span class="dow">อา</span><span class="dow">จ</span><span class="dow">อ</span><span class="dow">พ</span><span class="dow">พฤ</span><span class="dow">ศ</span><span class="dow">ส</span><span></span><span class="day">1</span><span class="day">2</span><span class="day">3</span><span class="day">4</span><span class="day">5</span><span class="day">6</span><span class="day">7</span><span class="day">8</span><span class="day">9</span><span class="day">10</span><span class="day">11</span><span class="day">12</span><span class="day hit" aria-label="วันเสาร์ที่ 13 กุมภาพันธ์ 2570 วันแต่งงาน"><svg aria-hidden="true"><use href="#heart"/></svg><b>13</b></span><span class="day">14</span><span class="day">15</span><span class="day">16</span><span class="day">17</span><span class="day">18</span><span class="day">19</span><span class="day">20</span><span class="day">21</span><span class="day">22</span><span class="day">23</span><span class="day">24</span><span class="day">25</span><span class="day">26</span><span class="day">27</span><span class="day">28</span></div>
+    </div>
     <div class="count" id="count">
       <div><b id="cd-d">–</b><span>วัน</span></div>
       <div><b id="cd-h">–</b><span>ชั่วโมง</span></div>
@@ -1231,6 +1277,33 @@ var RSVP_ENDPOINT = 'https://script.google.com/macros/s/AKfycbx0JkLQeYfKkWyp0au0
     setTimeout(finish, 4300);
   }
   op.addEventListener('click', openEnv);
+})();
+
+/* ---------------- Doors open on load, scroll reveal, butterflies ---------------- */
+(function () {
+  var doors = document.getElementById('doors');
+  if (doors) {
+    setTimeout(function () { doors.classList.add('open'); }, 450);
+    setTimeout(function () { doors.classList.add('done'); }, 2000);
+  }
+  /* fade-up on scroll */
+  var sel = '.band h2, .band .sub-th, .timeline li, .slider, .trio figure, .when-card, .pair, .families, .swatch, #venue iframe, .gift-card, .form, .wish, .cal';
+  var els = Array.prototype.slice.call(document.querySelectorAll(sel)).filter(function (el) { return !el.closest('.hero, .opener'); });
+  els.forEach(function (el) { el.classList.add('reveal'); });
+  if (!('IntersectionObserver' in window)) { els.forEach(function (el) { el.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+  /* butterflies */
+  var fly = '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><path class="wing l" d="M12 12C9 6 3 5 3 9c0 3 4 4 9 3Zm0 0c-4 1-8 3-6 6 2 2 5-1 6-6Z" opacity=".85"/><path class="wing r" d="M12 12c3-6 9-7 9-3 0 3-4 4-9 3Zm0 0c4 1 8 3 6 6-2 2-5-1-6-6Z" opacity=".85"/><rect x="11.4" y="8" width="1.2" height="9" rx=".6"/></g></svg>';
+  [['#countdown','6%','6%','0s',''],['#schedule','84%','10%','-4s','color:var(--rose)'],['#gift','10%','8%','-7s',''],['#rsvp','86%','30%','-2s','color:var(--rose)']].forEach(function (f) {
+    var sec = document.querySelector(f[0]); if (!sec) return;
+    if (getComputedStyle(sec).position === 'static') sec.style.position = 'relative';
+    var el = document.createElement('span'); el.className = 'fly'; el.setAttribute('aria-hidden', 'true');
+    el.style.cssText = 'left:' + f[1] + ';top:' + f[2] + ';animation-delay:' + f[3] + ';' + f[4];
+    el.innerHTML = fly; sec.appendChild(el);
+  });
 })();
 </script>
 </body>
