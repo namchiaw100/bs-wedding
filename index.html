@@ -321,6 +321,22 @@ h2 { font-size: clamp(2.1rem, 5vw, 2.8rem); }
 html.env-lock, html.env-lock body { overflow: hidden; }
 .opener { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; align-content: center; gap: 26px; padding: 24px 16px;
   background: radial-gradient(120% 80% at 50% 30%, var(--paper) 0%, var(--paper-2) 55%, var(--mist) 100%); transition: opacity .8s ease, visibility .8s; }
+.opener { background: linear-gradient(rgba(248,246,241,.28), rgba(248,246,241,.12)), url(images/opener-bg.webp) center 58% / cover no-repeat, var(--paper); }
+.opener .sprig { display: none; }
+.op-top, .op-tap { background: rgba(248,246,241,.86); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); border-radius: 16px; box-shadow: 0 6px 24px rgba(78,64,59,.12); }
+.op-top { padding: 14px 26px 16px; }
+.op-tap { padding: 7px 18px; border-radius: 999px; }
+@media (max-aspect-ratio: 1/1) {
+  /* จอแนวตั้ง: ภาพอยู่ล่างเต็มความกว้าง ส่วนบนเป็นพื้นครีมให้ชื่อและซองเด่น */
+  .opener { align-content: start; padding-top: max(7vh, 40px);
+    background: var(--paper); }
+  .opener::before { content: ""; position: absolute; left: -12.5%; width: 125%; bottom: 0; aspect-ratio: 1566 / 1044; z-index: 0;
+    background: url(images/opener-bg.webp) center / cover no-repeat;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 38%); mask-image: linear-gradient(to bottom, transparent 0%, #000 38%); }
+  .op-top, .env, .op-tap { position: relative; z-index: 1; }
+  .op-top, .op-tap { background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .op-tap { background: rgba(248,246,241,.86); }
+}
 .opener.gone { opacity: 0; visibility: hidden; pointer-events: none; }
 .opener .sprig { opacity: .55; }
 .op-top { text-align: center; display: grid; gap: 6px; color: var(--ink); }
