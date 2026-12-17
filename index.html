@@ -506,6 +506,8 @@ html.env-lock, html.env-lock body { overflow: hidden; }
 .petal { position: absolute; top: -40px; width: 12px; height: 16px; border-radius: 80% 0 80% 0; opacity: .85; will-change: transform;
   animation: petalFall linear infinite; }
 .petal.white { background: radial-gradient(circle at 30% 30%, #fff, #EFE6D8); box-shadow: 0 0 2px rgba(78,64,59,.35); }
+.fx-layer .petal.extra { transition: opacity 1.4s ease; }
+.fx-layer.calm .petal.extra { opacity: 0; }
 .petal.brick { background: radial-gradient(circle at 30% 30%, #C4594A, #A2402F); }
 @keyframes petalFall {
   0% { transform: translate3d(0, -40px, 0) rotate(0deg); }
@@ -1445,8 +1447,8 @@ var RSVP_ENDPOINT = 'https://script.google.com/macros/s/AKfycbx0JkLQeYfKkWyp0au0
     layer.appendChild(el); return el;
   }
   /* 1. ผีเสื้อบินข้ามจอ */
-  function cross() {
-    if (document.hidden) return setTimeout(cross, 2000);
+  function cross(chain) {
+    if (document.hidden) { if (chain) setTimeout(function () { cross(true); }, 2000); return; }
     var W = innerWidth, H = innerHeight, ltr = Math.random() < .5, el = makeFly(rnd(20, 32));
     var y0 = rnd(.1, .85) * H, y1 = rnd(.05, .9) * H, x0 = ltr ? -40 : W + 40, x1 = ltr ? W + 40 : -40, dur = rnd(9000, 16000);
     var frames = [], n = 6;
@@ -1456,7 +1458,7 @@ var RSVP_ENDPOINT = 'https://script.google.com/macros/s/AKfycbx0JkLQeYfKkWyp0au0
     }
     var a = el.animate(frames, { duration: dur, easing: 'ease-in-out' });
     a.onfinish = function () { el.remove(); };
-    setTimeout(cross, rnd(1800, 4200));
+    if (chain) setTimeout(function () { cross(true); }, stageOn ? rnd(900, 1500) : rnd(7000, 12000));
   }
   /* 2. ผีเสื้อพุ่งออกจากซอง */
   window.bsBurst = function (anchor) {
@@ -1474,13 +1476,19 @@ var RSVP_ENDPOINT = 'https://script.google.com/macros/s/AKfycbx0JkLQeYfKkWyp0au0
       a.onfinish = function () { el.remove(); };
     })(i);
   };
+  /* ฉากเปิดซองเต็มไปด้วยผีเสื้อและกลีบดอกไม้ ส่วนอื่นของการ์ดเหลือเบา ๆ */
+  var stageOn = true, stageEl = document.getElementById('env-stage');
+  if (stageEl && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (en) { stageOn = en[0].isIntersecting; layer.classList.toggle('calm', !stageOn); }, { threshold: .35 }).observe(stageEl);
+  }
   if (!reduce) {
-    for (var k = 0; k < 4; k++) setTimeout(cross, 1500 + k * 1700);
+    for (var k = 0; k < 5; k++) setTimeout(function () { cross(false); }, 1200 + k * 500);
+    setTimeout(function () { cross(true); }, 3800);
     /* 3. กลีบดอกไม้โปรย */
-    var N = innerWidth < 600 ? 12 : 18;
+    var N = innerWidth < 600 ? 26 : 36;
     for (var j = 0; j < N; j++) {
       var p = document.createElement('span');
-      p.className = 'petal ' + (j % 3 === 0 ? 'brick' : 'white');
+      p.className = 'petal ' + (j % 3 === 0 ? 'brick' : 'white') + (j >= 4 ? ' extra' : '');
       var sz = rnd(8, 14); p.style.width = sz + 'px'; p.style.height = sz * 1.3 + 'px';
       p.style.left = rnd(0, 100) + '%'; p.style.animationDuration = rnd(11, 20) + 's'; p.style.animationDelay = (-rnd(0, 20)) + 's';
       layer.appendChild(p);
