@@ -316,7 +316,8 @@ html.env-lock, html.env-lock body { overflow: hidden; }
   background: radial-gradient(120% 80% at 50% 30%, var(--paper) 0%, var(--paper-2) 55%, var(--mist) 100%); transition: opacity .8s ease, visibility .8s; }
 .opener { background: #F3E6D4 url(images/opener-arch-wide.webp) center / cover no-repeat; isolation: isolate; overflow: hidden; }
 .opener .sprig { display: none; }
-.op-top { background: rgba(250,247,242,.8); padding: 12px 28px 14px; border-radius: 16px; box-shadow: 0 4px 18px rgba(78,64,59,.08); }
+.op-top { background: none; padding: 0; box-shadow: none; text-shadow: 0 0 12px rgba(255,253,248,.95), 0 0 4px rgba(255,253,248,.9); }
+.op-logo { filter: drop-shadow(0 0 10px rgba(255,253,248,.9)); }
 @media (max-aspect-ratio: 1/1) {
   /* จอแนวตั้ง: ซุ้มประตูอยู่หลังซองพอดี ด้านบน-ล่างเติมด้วยภาพเดียวกันแบบเบลอ */
   .opener { background: #F3E6D4; }
@@ -330,7 +331,7 @@ html.env-lock, html.env-lock body { overflow: hidden; }
 .op-top { text-align: center; display: grid; gap: 6px; color: var(--ink); }
 .op-top .caps { font-size: .78rem; letter-spacing: .36em; color: var(--moss); }
 .op-top { justify-items: center; }
-.op-top .caps { font-size: .9rem; letter-spacing: .4em; }
+.op-top .caps { font-size: .9rem; letter-spacing: .4em; color: var(--forest); font-weight: 700; }
 .op-logo { width: clamp(150px, 42vw, 210px); height: auto; margin: 2px 0 4px; }
 .op-top .date { font-family: var(--body); font-weight: 500; letter-spacing: .22em; font-size: 1.05rem; font-variant-numeric: tabular-nums; color: var(--ink); }
 .env { position: relative; width: min(88vw, 440px); aspect-ratio: 1155 / 756; cursor: pointer; border: 0; padding: 0; background: none; perspective: 1400px; -webkit-tap-highlight-color: transparent; }
@@ -544,6 +545,11 @@ footer.site .wrap { padding-block: 48px 72px; }
 <div class="opener" id="opener">
   <span class="sprig" style="left:-14px;top:-14px;width:130px;height:130px;transform:rotate(180deg) scaleX(-1)" aria-hidden="true"><svg><use href="#sprig"/></svg></span>
   <span class="sprig" style="right:-14px;bottom:-14px;width:130px;height:130px" aria-hidden="true"><svg><use href="#sprig"/></svg></span>
+  <div class="op-top">
+    <span class="caps">Wedding Day</span>
+    <img class="op-logo" src="images/monogram.webp" width="380" height="300" alt="B♥S Bongkoch &amp; Suphakorn">
+    <span class="date">13 · 02 · 2027</span>
+  </div>
   <button class="env" id="env" type="button" aria-label="เปิดซองการ์ดเชิญ">
     <span class="env-back"></span>
     <span class="env-pocket" aria-hidden="true"><span class="env-card">
