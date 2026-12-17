@@ -408,6 +408,11 @@ html.env-lock, html.env-lock body { overflow: hidden; }
 .peek.filmy figcaption { position: absolute; left: 8px; bottom: 6px; font-size: .7rem; letter-spacing: .2em; color: #F0B55A; text-shadow: 0 0 6px rgba(240,140,40,.6); font-family: ui-monospace, monospace; }
 .film-meta { display: flex; justify-content: space-between; width: 100%; max-width: 900px; padding: 8px 6px 0; font-size: .7rem; letter-spacing: .25em; color: #C9A24E; font-family: ui-monospace, monospace; }
 
+/* ภาพแนวนอน: แสดงเต็มภาพ ไม่ตัดใคร พื้นหลังเป็นภาพเดียวกันแบบเบลอ */
+.peek-track figure.wide { position: relative; }
+.peek-track figure.wide::before { content: ""; position: absolute; inset: -24px; background: var(--bg) center / cover; filter: blur(16px) brightness(.85); }
+.peek-track figure.wide img { position: relative; object-fit: contain; }
+
 /* Chapter I ในส่วน Our Wedding (พื้นสว่าง) */
 #invite .g-chap { color: var(--muted); margin-top: 0; }
 #invite .g-chap span { color: var(--rose); }
@@ -689,9 +694,9 @@ footer.site .wrap { padding-block: 48px 72px; }
         <figure><img src="images/photo-05.webp" width="923" height="1400" alt="ภาพกลางวัน 1" loading="lazy" decoding="async"></figure>
         <figure><img src="images/photo-06.webp" width="933" height="1400" alt="ภาพกลางวัน 2" loading="lazy" decoding="async"></figure>
         <figure><img src="images/photo-03.webp" width="934" height="1400" alt="ภาพกลางวัน 3" loading="lazy" decoding="async"></figure>
-        <figure><img src="images/photo-02.webp" width="1400" height="933" alt="ภาพกลางวัน 4" loading="lazy" decoding="async"></figure>
-        <figure><img src="images/photo-07.webp" width="1400" height="933" alt="ภาพกลางวัน 5" loading="lazy" decoding="async"></figure>
-        <figure><img src="images/photo-04.webp" width="1400" height="933" alt="ภาพกลางวัน 6" loading="lazy" decoding="async"></figure>
+        <figure class="wide" style="--bg:url(images/photo-02.webp)"><img src="images/photo-02.webp" width="1400" height="933" alt="ภาพกลางวัน 4" loading="lazy" decoding="async"></figure>
+        <figure class="wide" style="--bg:url(images/photo-07.webp)"><img src="images/photo-07.webp" width="1400" height="933" alt="ภาพกลางวัน 5" loading="lazy" decoding="async"></figure>
+        <figure class="wide" style="--bg:url(images/photo-04.webp)"><img src="images/photo-04.webp" width="1400" height="933" alt="ภาพกลางวัน 6" loading="lazy" decoding="async"></figure>
       </div>
     </div>
     <div class="peek-thumbs"><button type="button" aria-label="ภาพที่ 1"><img src="images/photo-05.webp" alt="" loading="lazy"></button><button type="button" aria-label="ภาพที่ 2"><img src="images/photo-06.webp" alt="" loading="lazy"></button><button type="button" aria-label="ภาพที่ 3"><img src="images/photo-03.webp" alt="" loading="lazy"></button><button type="button" aria-label="ภาพที่ 4"><img src="images/photo-02.webp" alt="" loading="lazy"></button><button type="button" aria-label="ภาพที่ 5"><img src="images/photo-07.webp" alt="" loading="lazy"></button><button type="button" aria-label="ภาพที่ 6"><img src="images/photo-04.webp" alt="" loading="lazy"></button></div>
@@ -830,14 +835,6 @@ footer.site .wrap { padding-block: 48px 72px; }
 <!-- ============ GALLERY ============ -->
 <section class="band gallery-band" id="moments">
   <div class="wrap center">
-    <div class="trio" aria-label="13 02 27">
-      <figure><img src="images/strip-1.webp" width="480" height="632" alt="จับมือกันเดินบนสนามหญ้า" loading="lazy"><b>13</b></figure>
-      <figure><img src="images/strip-2.webp" width="480" height="587" alt="ภาพคู่ใต้ผ้าคลุมเจ้าสาว" loading="lazy"><b>02</b></figure>
-      <figure><img src="images/strip-3.webp" width="480" height="643" alt="เจ้าบ่าวอุ้มเจ้าสาว" loading="lazy"><b>27</b></figure>
-    </div>
-    <p class="welcome-caps">WELCOME TO OUR WEDDING</p>
-    <p class="ever">Happily ever after begins here</p>
-    <p class="tag">OUR MOMENTS</p>
     <p class="g-chap"><span>Chapter II</span></p>
     <div class="peek filmy" aria-roledescription="carousel" aria-label="ภาพชุดกลางคืน แบบม้วนฟิล์ม">
       <div class="peek-track">
