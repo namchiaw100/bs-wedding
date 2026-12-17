@@ -413,6 +413,12 @@ html.env-lock, html.env-lock body { overflow: hidden; }
 .peek-track figure.wide::before { content: ""; position: absolute; inset: -24px; background: var(--bg) center / cover; filter: blur(16px) brightness(.85); }
 .peek-track figure.wide img { position: relative; object-fit: contain; }
 
+/* ภาพแนวนอน 3 ภาพ เรียงนิ่งเหนือ Our Wedding */
+.land-row { display: grid; gap: 12px; width: 100%; max-width: 760px; margin: 0 0 28px; }
+.land-row figure { margin: 0; aspect-ratio: 3 / 2; overflow: hidden; border-radius: 10px; box-shadow: 0 10px 28px rgba(78,64,59,.14); background: #E8E2D6; }
+.land-row img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (min-width: 760px) { .land-row { grid-template-columns: repeat(3, 1fr); max-width: 980px; } }
+
 /* Chapter I ในส่วน Our Wedding (พื้นสว่าง) */
 #invite .g-chap { color: var(--muted); margin-top: 0; }
 #invite .g-chap span { color: var(--rose); }
@@ -740,12 +746,14 @@ footer.site .wrap { padding-block: 48px 72px; }
         <figure><img src="images/photo-05.webp" width="923" height="1400" alt="ภาพกลางวัน 1" loading="lazy" decoding="async"></figure>
         <figure><img src="images/photo-06.webp" width="933" height="1400" alt="ภาพกลางวัน 2" loading="lazy" decoding="async"></figure>
         <figure><img src="images/photo-03.webp" width="934" height="1400" alt="ภาพกลางวัน 3" loading="lazy" decoding="async"></figure>
-        <figure class="wide" style="--bg:url(images/photo-02.webp)"><img src="images/photo-02.webp" width="1400" height="933" alt="ภาพกลางวัน 4" loading="lazy" decoding="async"></figure>
-        <figure class="wide" style="--bg:url(images/photo-07.webp)"><img src="images/photo-07.webp" width="1400" height="933" alt="ภาพกลางวัน 5" loading="lazy" decoding="async"></figure>
-        <figure class="wide" style="--bg:url(images/photo-04.webp)"><img src="images/photo-04.webp" width="1400" height="933" alt="ภาพกลางวัน 6" loading="lazy" decoding="async"></figure>
       </div>
     </div>
-    <div class="peek-thumbs"><button type="button" aria-label="ภาพที่ 1"><img src="images/photo-05.webp" alt="" loading="lazy"></button><button type="button" aria-label="ภาพที่ 2"><img src="images/photo-06.webp" alt="" loading="lazy"></button><button type="button" aria-label="ภาพที่ 3"><img src="images/photo-03.webp" alt="" loading="lazy"></button><button type="button" aria-label="ภาพที่ 4"><img src="images/photo-02.webp" alt="" loading="lazy"></button><button type="button" aria-label="ภาพที่ 5"><img src="images/photo-07.webp" alt="" loading="lazy"></button><button type="button" aria-label="ภาพที่ 6"><img src="images/photo-04.webp" alt="" loading="lazy"></button></div>
+    <div class="peek-thumbs"><button type="button" aria-label="ภาพที่ 1"><img src="images/photo-05.webp" alt="" loading="lazy"></button><button type="button" aria-label="ภาพที่ 2"><img src="images/photo-06.webp" alt="" loading="lazy"></button><button type="button" aria-label="ภาพที่ 3"><img src="images/photo-03.webp" alt="" loading="lazy"></button></div>
+    <div class="land-row" aria-label="ภาพบ่าวสาวแนวนอน">
+      <figure><img src="images/photo-02.webp" width="1400" height="933" alt="ภาพบ่าวสาวที่ภูเขา" loading="lazy" decoding="async"></figure>
+      <figure><img src="images/photo-07.webp" width="1400" height="933" alt="ภาพบ่าวสาวที่ภูเขา" loading="lazy" decoding="async"></figure>
+      <figure><img src="images/photo-04.webp" width="1400" height="933" alt="ภาพบ่าวสาวที่ภูเขา" loading="lazy" decoding="async"></figure>
+    </div>
     <h2 class="write">Our Wedding</h2>
     <hr class="rule">
     <div class="families">
@@ -1551,7 +1559,7 @@ var RSVP_ENDPOINT = 'https://script.google.com/macros/s/AKfycbx0JkLQeYfKkWyp0au0
     setTimeout(function () { doors.classList.add('done'); }, 2000);
   }
   /* fade-up on scroll */
-  var sel = '.band h2, .band .sub-th, .timeline li, .peek, .g-chap, .trio figure, .when-card, .pair, .families, .swatch, #venue iframe, .gift-card, .form, .wish, .cal';
+  var sel = '.land-row figure, .band h2, .band .sub-th, .timeline li, .peek, .g-chap, .trio figure, .when-card, .pair, .families, .swatch, #venue iframe, .gift-card, .form, .wish, .cal';
   var els = Array.prototype.slice.call(document.querySelectorAll(sel)).filter(function (el) { return !el.closest('.hero, .opener') && !el.matches('.split, .write'); });
   els.forEach(function (el) { el.classList.add('reveal'); });
   if (!('IntersectionObserver' in window)) { els.forEach(function (el) { el.classList.add('in'); }); return; }
