@@ -530,6 +530,16 @@ html.env-lock, html.env-lock body { overflow: hidden; }
 .split.in .ch { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .fx-layer, .spark { display: none; } .write { -webkit-mask-image: none; mask-image: none; } .split .ch { opacity: 1; transform: none; } }
 
+
+/* ---------- Parallax + Ken Burns ---------- */
+.hero picture img { will-change: transform; }
+.peek-track figure { overflow: hidden; }
+.peek-track figure img { transform-origin: 50% 40%; }
+.peek-track figure.on img { animation: kenburns 12s ease-in-out infinite alternate; }
+.peek-track figure.on:nth-child(even) img { transform-origin: 60% 30%; }
+@keyframes kenburns { from { transform: scale(1); } to { transform: scale(1.14) translate(-1.5%, -1%); } }
+@media (prefers-reduced-motion: reduce) { .peek-track figure.on img { animation: none; } }
+
 /* ---------- Footer ---------- */
 footer.site .wrap { padding-block: 48px 72px; }
 .foot-mono { width: 96px; height: auto; opacity: .9; }
@@ -1515,6 +1525,22 @@ var RSVP_ENDPOINT = 'https://script.google.com/macros/s/AKfycbx0JkLQeYfKkWyp0au0
     en.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
   }, { threshold: .4 });
   targets.forEach(function (t) { io.observe(t); });
+})();
+
+
+/* ---------------- Parallax: ภาพพื้นหลังเลื่อนช้ากว่าเนื้อหา ---------------- */
+(function () {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var stage = document.getElementById('env-stage'), hero = document.querySelector('.hero'), heroImg = hero && hero.querySelector('picture img');
+  var ticking = false;
+  function run() {
+    ticking = false;
+    var vh = innerHeight;
+    if (stage) { var r = stage.getBoundingClientRect(); if (r.bottom > 0 && r.top < vh) stage.style.backgroundPosition = 'center calc(50% + ' + (Math.max(0, -r.top) * 0.4).toFixed(1) + 'px)'; }
+    if (heroImg) { var h = hero.getBoundingClientRect(); if (h.bottom > 0 && h.top < vh) heroImg.style.transform = 'translate3d(0,' + (Math.max(0, -h.top) * 0.35).toFixed(1) + 'px,0)'; }
+  }
+  addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(run); } }, { passive: true });
+  addEventListener('resize', run); run();
 })();
 
 /* ---------------- Doors open on load, scroll reveal, butterflies ---------------- */
