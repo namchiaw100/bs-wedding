@@ -414,10 +414,10 @@ html.env-lock, html.env-lock body { overflow: hidden; }
 .peek-track figure.wide img { position: relative; object-fit: contain; }
 
 /* ภาพแนวนอน 3 ภาพ เรียงนิ่งเหนือ Our Wedding */
-.land-row { display: grid; gap: 12px; width: 100%; max-width: 760px; margin: 0 0 28px; }
-.land-row figure { margin: 0; aspect-ratio: 3 / 2; overflow: hidden; border-radius: 10px; box-shadow: 0 10px 28px rgba(78,64,59,.14); background: #E8E2D6; }
+.land-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(8px, 2vw, 18px); align-items: center; width: 100%; max-width: 820px; margin: 0 0 28px; }
+.land-row figure { margin: 0; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 6px; box-shadow: 0 8px 24px rgba(78,64,59,.12); background: #E8E2D6; }
+.land-row figure:nth-child(2) { aspect-ratio: 3 / 4.3; }
 .land-row img { width: 100%; height: 100%; object-fit: cover; display: block; }
-@media (min-width: 760px) { .land-row { grid-template-columns: repeat(3, 1fr); max-width: 980px; } }
 
 /* Chapter I ในส่วน Our Wedding (พื้นสว่าง) */
 #invite .g-chap { color: var(--muted); margin-top: 0; }
@@ -750,9 +750,9 @@ footer.site .wrap { padding-block: 48px 72px; }
     </div>
     <div class="peek-thumbs"><button type="button" aria-label="ภาพที่ 1"><img src="images/photo-05.webp" alt="" loading="lazy"></button><button type="button" aria-label="ภาพที่ 2"><img src="images/photo-06.webp" alt="" loading="lazy"></button><button type="button" aria-label="ภาพที่ 3"><img src="images/photo-03.webp" alt="" loading="lazy"></button></div>
     <div class="land-row" aria-label="ภาพบ่าวสาวแนวนอน">
-      <figure><img src="images/photo-02.webp" width="1400" height="933" alt="ภาพบ่าวสาวที่ภูเขา" loading="lazy" decoding="async"></figure>
-      <figure><img src="images/photo-07.webp" width="1400" height="933" alt="ภาพบ่าวสาวที่ภูเขา" loading="lazy" decoding="async"></figure>
-      <figure><img src="images/photo-04.webp" width="1400" height="933" alt="ภาพบ่าวสาวที่ภูเขา" loading="lazy" decoding="async"></figure>
+      <figure><img style="object-position:66% 50%" src="images/photo-02.webp" width="1400" height="933" alt="ภาพบ่าวสาวที่ภูเขา" loading="lazy" decoding="async"></figure>
+      <figure><img style="object-position:72% 50%" src="images/photo-07.webp" width="1400" height="933" alt="ภาพบ่าวสาวที่ภูเขา" loading="lazy" decoding="async"></figure>
+      <figure><img style="object-position:50% 50%" src="images/photo-04.webp" width="1400" height="933" alt="ภาพบ่าวสาวที่ภูเขา" loading="lazy" decoding="async"></figure>
     </div>
     <h2 class="write">Our Wedding</h2>
     <hr class="rule">
