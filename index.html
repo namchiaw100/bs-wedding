@@ -485,7 +485,7 @@ html.env-lock, html.env-lock body { overflow: hidden; }
 .env-stage.open .env-flap { transform: rotateX(180deg); z-index: 0; }
 .env-stage.open .env-card { transform: translateY(var(--card-rise, -60%)); }
 .env-stage.open .env-front { z-index: 3; }
-.es-below { display: grid; justify-items: center; gap: 2px; text-align: center; opacity: 0; transform: translateY(14px); transition: opacity 1s ease 2.4s, transform 1s ease 2.4s; }
+.es-below { position: relative; display: grid; justify-items: center; gap: 2px; text-align: center; opacity: 0; transform: translateY(14px); transition: opacity 1s ease 2.4s, transform 1s ease 2.4s; }
 .env-stage.open .es-below { opacity: 1; transform: none; }
 .es-logo { width: clamp(130px, 36vw, 190px); height: auto; filter: drop-shadow(0 0 10px rgba(255,253,248,.9)); }
 .es-below .caps { font-size: .8rem; letter-spacing: .4em; color: var(--forest); font-weight: 700; text-shadow: 0 0 10px rgba(255,253,248,.95); }
@@ -495,6 +495,38 @@ html.env-lock, html.env-lock body { overflow: hidden; }
 .es-scroll span { font-size: 1.4rem; line-height: .8; animation: esBob 1.6s ease-in-out infinite; }
 .env-stage.open .es-scroll { opacity: 1; }
 @keyframes esBob { 50% { transform: translateY(5px); } }
+
+
+/* ---------- Effects: butterflies, petals, sparkles, writing, letters ---------- */
+.fx-layer { position: fixed; inset: 0; pointer-events: none; z-index: 35; overflow: hidden; }
+.bfly { position: absolute; left: 0; top: 0; width: 28px; height: 28px; will-change: transform; }
+.bfly svg { width: 100%; height: 100%; overflow: visible; }
+.bfly .wing { transform-origin: 12px 12px; animation: flap .32s ease-in-out infinite alternate; }
+.bfly.cream svg { filter: drop-shadow(0 0 1px rgba(78,64,59,.55)); }
+.petal { position: absolute; top: -40px; width: 12px; height: 16px; border-radius: 80% 0 80% 0; opacity: .85; will-change: transform;
+  animation: petalFall linear infinite; }
+.petal.white { background: radial-gradient(circle at 30% 30%, #fff, #EFE6D8); box-shadow: 0 0 2px rgba(78,64,59,.35); }
+.petal.brick { background: radial-gradient(circle at 30% 30%, #C4594A, #A2402F); }
+@keyframes petalFall {
+  0% { transform: translate3d(0, -40px, 0) rotate(0deg); }
+  25% { transform: translate3d(28px, 25vh, 0) rotate(120deg); }
+  50% { transform: translate3d(-18px, 52vh, 0) rotate(220deg); }
+  75% { transform: translate3d(24px, 78vh, 0) rotate(320deg); }
+  100% { transform: translate3d(-10px, 108vh, 0) rotate(420deg); } }
+.spark { position: absolute; width: 14px; height: 14px; pointer-events: none; z-index: 4; opacity: 0; animation: twinkle 2.4s ease-in-out infinite; }
+.spark::before, .spark::after { content: ""; position: absolute; inset: 0; margin: auto; background: #fff; border-radius: 2px; box-shadow: 0 0 6px 2px rgba(255,236,190,.9); }
+.spark::before { width: 2px; height: 100%; } .spark::after { width: 100%; height: 2px; }
+@keyframes twinkle { 0%,100% { opacity: 0; transform: scale(.3) rotate(0deg); } 45% { opacity: 1; transform: scale(1) rotate(45deg); } 60% { opacity: .8; } }
+.env-stage .spark { animation-play-state: paused; }
+.env-stage.open .spark { animation-play-state: running; }
+.write { display: inline-block; padding-inline: .08em; -webkit-mask-image: linear-gradient(90deg, #000 45%, transparent 55%); mask-image: linear-gradient(90deg, #000 45%, transparent 55%);
+  -webkit-mask-size: 250% 100%; mask-size: 250% 100%; -webkit-mask-position: 100% 0; mask-position: 100% 0; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  transition: -webkit-mask-position 2s cubic-bezier(.45,.05,.3,1), mask-position 2s cubic-bezier(.45,.05,.3,1); }
+.write.in { -webkit-mask-position: 0 0; mask-position: 0 0; }
+.split .ch { display: inline-block; opacity: 0; transform: translateY(.55em); transition: opacity .5s ease, transform .6s cubic-bezier(.2,.7,.2,1); }
+.split .w { display: inline-block; white-space: nowrap; }
+.split.in .ch { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .fx-layer, .spark { display: none; } .write { -webkit-mask-image: none; mask-image: none; } .split .ch { opacity: 1; transform: none; } }
 
 /* ---------- Footer ---------- */
 footer.site .wrap { padding-block: 48px 72px; }
@@ -590,6 +622,7 @@ footer.site .wrap { padding-block: 48px 72px; }
 <!-- ============ ENVELOPE STAGE (ส่วนแรกของการ์ด: ซองเปิดเอง ภาพลอยขึ้นค้างไว้ แล้วเลื่อนลงดูต่อ) ============ -->
 <section class="env-stage" id="env-stage" aria-label="ซองการ์ดเชิญ">
   <div class="env env-static" id="env2" aria-hidden="true">
+    <span class="spark" style="left:8%;top:-60%;animation-delay:0s"></span><span class="spark" style="left:88%;top:-110%;animation-delay:0.6s"></span><span class="spark" style="left:96%;top:-20%;animation-delay:1.2s"></span><span class="spark" style="left:2%;top:-140%;animation-delay:1.8s"></span><span class="spark" style="left:50%;top:-175%;animation-delay:0.9s"></span><span class="spark" style="left:78%;top:40%;animation-delay:1.5s"></span>
     <span class="env-back"></span>
     <span class="env-pocket"><span class="env-card">
       <img class="env-photo" src="images/env-photo.webp" width="1000" height="1501" alt="">
@@ -598,6 +631,7 @@ footer.site .wrap { padding-block: 48px 72px; }
     <span class="env-flap"><span class="face"></span><span class="inner"></span></span>
   </div>
   <div class="es-below">
+    <span class="spark" style="left:18%;top:8%;animation-delay:.4s"></span><span class="spark" style="right:16%;top:2%;animation-delay:1.3s"></span><span class="spark" style="right:22%;top:46%;animation-delay:2s"></span>
     <img class="es-logo" src="images/monogram.webp" width="380" height="300" alt="B♥S Bongkoch &amp; Suphakorn">
     <p class="caps">Save the date</p>
     <p class="es-date">13 · 02 · 2027</p>
@@ -688,7 +722,7 @@ footer.site .wrap { padding-block: 48px 72px; }
 <!-- ============ INVITATION + BRIDE & GROOM ============ -->
 <section class="band" id="invite">
   <div class="wrap center">
-    <p class="g-chap"><span>Chapter I</span></p>
+    <p class="g-chap"><span class="write">Chapter I</span></p>
     <div class="peek" aria-roledescription="carousel" aria-label="ภาพชุดกลางวัน">
       <div class="peek-track">
         <figure><img src="images/photo-05.webp" width="923" height="1400" alt="ภาพกลางวัน 1" loading="lazy" decoding="async"></figure>
@@ -700,7 +734,7 @@ footer.site .wrap { padding-block: 48px 72px; }
       </div>
     </div>
     <div class="peek-thumbs"><button type="button" aria-label="ภาพที่ 1"><img src="images/photo-05.webp" alt="" loading="lazy"></button><button type="button" aria-label="ภาพที่ 2"><img src="images/photo-06.webp" alt="" loading="lazy"></button><button type="button" aria-label="ภาพที่ 3"><img src="images/photo-03.webp" alt="" loading="lazy"></button><button type="button" aria-label="ภาพที่ 4"><img src="images/photo-02.webp" alt="" loading="lazy"></button><button type="button" aria-label="ภาพที่ 5"><img src="images/photo-07.webp" alt="" loading="lazy"></button><button type="button" aria-label="ภาพที่ 6"><img src="images/photo-04.webp" alt="" loading="lazy"></button></div>
-    <h2>Our Wedding</h2>
+    <h2 class="write">Our Wedding</h2>
     <hr class="rule">
     <div class="families">
       <div class="fam bride">
@@ -835,7 +869,7 @@ footer.site .wrap { padding-block: 48px 72px; }
 <!-- ============ GALLERY ============ -->
 <section class="band gallery-band" id="moments">
   <div class="wrap center">
-    <p class="g-chap"><span>Chapter II</span></p>
+    <p class="g-chap"><span class="write">Chapter II</span></p>
     <div class="peek filmy" aria-roledescription="carousel" aria-label="ภาพชุดกลางคืน แบบม้วนฟิล์ม">
       <div class="peek-track">
         <figure><img src="images/photo-08.webp" width="1024" height="1366" alt="ภาพกลางคืน 1" loading="lazy" decoding="async"><figcaption>01A</figcaption></figure>
@@ -1371,7 +1405,7 @@ var RSVP_ENDPOINT = 'https://script.google.com/macros/s/AKfycbx0JkLQeYfKkWyp0au0
     c.style.setProperty('--card-start', (ch - eh * 0.93) + 'px');
     c.style.setProperty('--card-rise', (ch - eh - show) + 'px');
   }
-  function openStage() { if (stage) { layoutStage(); stage.classList.add('open'); } }
+  function openStage() { if (stage) { layoutStage(); stage.classList.add('open'); if (window.bsBurst) setTimeout(function () { window.bsBurst(env2); }, 1500); } }
   layoutStage(); window.addEventListener('resize', function () { if (!stage.classList.contains('open')) layoutStage(); });
   if (!op) { setTimeout(openStage, 400); return; }
   var root = document.documentElement;
@@ -1396,6 +1430,85 @@ var RSVP_ENDPOINT = 'https://script.google.com/macros/s/AKfycbx0JkLQeYfKkWyp0au0
   op.addEventListener('click', openEnv);
 })();
 
+
+/* ---------------- Effects: butterflies across screen, burst from envelope, petals, writing, letter-by-letter ---------------- */
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var COLORS = [['#8FA88D', 'sage'], ['#E7A79E', 'pink'], ['#F6EEDF', 'cream'], ['#A6C3A5', 'sage'], ['#D98C80', 'pink']];
+  var SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><path class="wing" d="M12 12C9 6 3 5 3 9c0 3 4 4 9 3Zm0 0c-4 1-8 3-6 6 2 2 5-1 6-6Z" opacity=".9"/><path class="wing" style="animation-delay:.05s" d="M12 12c3-6 9-7 9-3 0 3-4 4-9 3Zm0 0c4 1 8 3 6 6-2 2-5-1-6-6Z" opacity=".9"/><rect x="11.4" y="8" width="1.2" height="9" rx=".6" fill="#5b4a3f"/></g></svg>';
+  var layer = document.createElement('div'); layer.className = 'fx-layer'; layer.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(layer);
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  function makeFly(size) {
+    var c = COLORS[Math.floor(Math.random() * COLORS.length)], el = document.createElement('span');
+    el.className = 'bfly ' + c[1]; el.style.color = c[0]; el.style.width = el.style.height = size + 'px'; el.innerHTML = SVG;
+    layer.appendChild(el); return el;
+  }
+  /* 1. ผีเสื้อบินข้ามจอ */
+  function cross() {
+    if (document.hidden) return setTimeout(cross, 2000);
+    var W = innerWidth, H = innerHeight, ltr = Math.random() < .5, el = makeFly(rnd(20, 32));
+    var y0 = rnd(.1, .85) * H, y1 = rnd(.05, .9) * H, x0 = ltr ? -40 : W + 40, x1 = ltr ? W + 40 : -40, dur = rnd(9000, 16000);
+    var frames = [], n = 6;
+    for (var i = 0; i <= n; i++) {
+      var t = i / n, x = x0 + (x1 - x0) * t, y = y0 + (y1 - y0) * t + Math.sin(t * Math.PI * rnd(1.5, 3)) * rnd(30, 80);
+      frames.push({ transform: 'translate(' + x + 'px,' + y + 'px) rotate(' + ((ltr ? 90 : -90) + rnd(-25, 25)) + 'deg)' });
+    }
+    var a = el.animate(frames, { duration: dur, easing: 'ease-in-out' });
+    a.onfinish = function () { el.remove(); };
+    setTimeout(cross, rnd(1800, 4200));
+  }
+  /* 2. ผีเสื้อพุ่งออกจากซอง */
+  window.bsBurst = function (anchor) {
+    if (reduce || !anchor) return;
+    var r = anchor.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height * .15;
+    for (var i = 0; i < 4; i++) (function (i) {
+      var el = makeFly(rnd(26, 36)), ang = (-150 + i * 40 + rnd(-12, 12)) * Math.PI / 180, dist = rnd(220, 380);
+      var tx = cx + Math.cos(ang) * dist, ty = cy + Math.sin(ang) * dist - rnd(40, 140);
+      var a = el.animate([
+        { transform: 'translate(' + cx + 'px,' + cy + 'px) scale(.3)', opacity: 0 },
+        { transform: 'translate(' + (cx + (tx - cx) * .35) + 'px,' + (cy + (ty - cy) * .5 - 40) + 'px) scale(1)', opacity: 1, offset: .3 },
+        { transform: 'translate(' + tx + 'px,' + ty + 'px) scale(1.05)', opacity: 1, offset: .8 },
+        { transform: 'translate(' + (tx + rnd(-60, 60)) + 'px,' + (ty - 120) + 'px) scale(.9)', opacity: 0 }
+      ], { duration: rnd(3200, 4200), delay: i * 140, easing: 'cubic-bezier(.2,.6,.3,1)', fill: 'both' });
+      a.onfinish = function () { el.remove(); };
+    })(i);
+  };
+  if (!reduce) {
+    for (var k = 0; k < 4; k++) setTimeout(cross, 1500 + k * 1700);
+    /* 3. กลีบดอกไม้โปรย */
+    var N = innerWidth < 600 ? 12 : 18;
+    for (var j = 0; j < N; j++) {
+      var p = document.createElement('span');
+      p.className = 'petal ' + (j % 3 === 0 ? 'brick' : 'white');
+      var sz = rnd(8, 14); p.style.width = sz + 'px'; p.style.height = sz * 1.3 + 'px';
+      p.style.left = rnd(0, 100) + '%'; p.style.animationDuration = rnd(11, 20) + 's'; p.style.animationDelay = (-rnd(0, 20)) + 's';
+      layer.appendChild(p);
+    }
+  }
+  /* 6. ตัวอักษรลอยขึ้นทีละตัว (หัวข้อ) */
+  var seg = window.Intl && Intl.Segmenter ? { w: new Intl.Segmenter('th', { granularity: 'word' }), g: new Intl.Segmenter('th', { granularity: 'grapheme' }) } : null;
+  var heads = document.querySelectorAll('section h2:not(.write), #countdown .caps');
+  heads.forEach(function (h) {
+    if (h.children.length || h.closest('.opener')) return;
+    var text = h.textContent, html = '', idx = 0;
+    var words = seg ? Array.from(seg.w.segment(text), function (x) { return x.segment; }) : text.split(/(\s+)/);
+    words.forEach(function (w) {
+      if (/^\s+$/.test(w)) { html += ' '; return; }
+      var gs = seg ? Array.from(seg.g.segment(w), function (x) { return x.segment; }) : Array.from(w);
+      html += '<span class="w">' + gs.map(function (g) { return '<span class="ch" style="transition-delay:' + (idx++ * 45) + 'ms">' + g.replace(/</g, '&lt;') + '</span>'; }).join('') + '</span>';
+    });
+    h.setAttribute('aria-label', text); h.innerHTML = html; h.classList.add('split');
+  });
+  /* 5 + 6: เริ่มเมื่อเลื่อนถึง */
+  var targets = document.querySelectorAll('.split, .write');
+  if (!('IntersectionObserver' in window) || reduce) { targets.forEach(function (t) { t.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function (en) {
+    en.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: .4 });
+  targets.forEach(function (t) { io.observe(t); });
+})();
+
 /* ---------------- Doors open on load, scroll reveal, butterflies ---------------- */
 (function () {
   var doors = document.getElementById('doors');
@@ -1405,7 +1518,7 @@ var RSVP_ENDPOINT = 'https://script.google.com/macros/s/AKfycbx0JkLQeYfKkWyp0au0
   }
   /* fade-up on scroll */
   var sel = '.band h2, .band .sub-th, .timeline li, .peek, .g-chap, .trio figure, .when-card, .pair, .families, .swatch, #venue iframe, .gift-card, .form, .wish, .cal';
-  var els = Array.prototype.slice.call(document.querySelectorAll(sel)).filter(function (el) { return !el.closest('.hero, .opener'); });
+  var els = Array.prototype.slice.call(document.querySelectorAll(sel)).filter(function (el) { return !el.closest('.hero, .opener') && !el.matches('.split, .write'); });
   els.forEach(function (el) { el.classList.add('reveal'); });
   if (!('IntersectionObserver' in window)) { els.forEach(function (el) { el.classList.add('in'); }); return; }
   var io = new IntersectionObserver(function (entries) {
