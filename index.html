@@ -578,6 +578,24 @@ html.env-lock, html.env-lock body { overflow: hidden; }
 
 .gift-sub { white-space: nowrap; font-size: clamp(.7rem, 3.5vw, .95rem); }
 
+
+/* ---------- Timeline draws itself ---------- */
+.timeline::before { transform-origin: top; transform: scaleY(var(--tl, 0)); opacity: .55; transition: transform .15s linear; }
+.timeline li .pic, .timeline li .dot, .timeline li > span:last-child { opacity: 0; transition: opacity .6s ease, transform .7s cubic-bezier(.34,1.56,.64,1); }
+.timeline li .pic { transform: scale(.4) rotate(-12deg); }
+.timeline li .dot { transform: scale(0); }
+.timeline li > span:last-child { transform: translateX(18px); }
+.timeline li.on .pic, .timeline li.on .dot, .timeline li.on > span:last-child { opacity: 1; transform: none; }
+.timeline li.on .dot { box-shadow: 0 0 0 0 rgba(183,106,100,.5); animation: dotPing 1.2s ease-out 1; }
+@keyframes dotPing { to { box-shadow: 0 0 0 12px rgba(183,106,100,0); } }
+
+/* ---------- Thank you (handwriting) ---------- */
+.thanks-script { font-family: var(--script); font-size: clamp(3.4rem, 14vw, 5rem); color: var(--forest); line-height: 1; margin: 0 0 6px; position: relative; }
+.thanks-script.write { transition-duration: 3.2s, 3.2s; }
+@media (prefers-reduced-motion: reduce) {
+  .timeline::before { transform: none; } .timeline li .pic, .timeline li .dot, .timeline li > span:last-child { opacity: 1; transform: none; }
+}
+
 /* ---------- Footer ---------- */
 footer.site .wrap { padding-block: 48px 72px; }
 .foot-mono { width: 96px; height: auto; opacity: .9; }
@@ -1069,6 +1087,7 @@ footer.site .wrap { padding-block: 48px 72px; }
   <span class="sprig" style="left:-14px;bottom:-14px;width:130px;height:130px;transform:scaleX(-1)" aria-hidden="true"><svg><use href="#sprig"/></svg></span>
   <span class="sprig" style="right:-14px;bottom:-14px;width:130px;height:130px" aria-hidden="true"><svg><use href="#sprig"/></svg></span>
   <div class="wrap center">
+    <p class="thanks-script write" id="thanks-script">Thank you</p>
     <img class="foot-mono" src="images/monogram.webp" width="380" height="300" alt="">
     <p class="love">With love, B &amp; S</p>
     <p class="sorry">(ขออภัยหากมิได้มาเรียนเชิญด้วยตนเอง)</p>
@@ -1579,6 +1598,38 @@ var RSVP_ENDPOINT = 'https://script.google.com/macros/s/AKfycbx0JkLQeYfKkWyp0au0
   addEventListener('resize', run); run();
 })();
 
+
+/* ---------------- Timeline draws as you scroll + Thank you butterflies ---------------- */
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var tl = document.querySelector('.timeline');
+  if (tl) {
+    var items = tl.querySelectorAll('li');
+    if (reduce) items.forEach(function (li) { li.classList.add('on'); });
+    else {
+      var tick = false;
+      var run = function () {
+        tick = false;
+        var r = tl.getBoundingClientRect(), mark = innerHeight * 0.72;
+        var p = Math.max(0, Math.min(1, (mark - r.top) / r.height));
+        tl.style.setProperty('--tl', p.toFixed(3));
+        items.forEach(function (li) { var lr = li.getBoundingClientRect(); if (lr.top + lr.height / 2 < mark) li.classList.add('on'); });
+      };
+      addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(run); } }, { passive: true });
+      addEventListener('resize', run); run();
+    }
+  }
+  var ty = document.getElementById('thanks-script');
+  if (ty && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (en) {
+      if (!en[0].isIntersecting) return;
+      ty.classList.add('in'); io.disconnect();
+      if (!reduce && window.bsBurst) setTimeout(function () { window.bsBurst(ty); }, 2200);
+    }, { threshold: .6 });
+    io.observe(ty);
+  } else if (ty) ty.classList.add('in');
+})();
+
 /* ---------------- Doors open on load, scroll reveal, butterflies ---------------- */
 (function () {
   var doors = document.getElementById('doors');
@@ -1587,7 +1638,7 @@ var RSVP_ENDPOINT = 'https://script.google.com/macros/s/AKfycbx0JkLQeYfKkWyp0au0
     setTimeout(function () { doors.classList.add('done'); }, 2000);
   }
   /* fade-up on scroll */
-  var sel = '.land-row figure, .band h2, .band .sub-th, .timeline li, .peek, .g-chap, .trio figure, .when-card, .pair, .families, #venue iframe, .gift-card, .form, .wish, .cal';
+  var sel = '.land-row figure, .band h2, .band .sub-th, .peek, .g-chap, .trio figure, .when-card, .pair, .families, #venue iframe, .gift-card, .form, .wish, .cal';
   var els = Array.prototype.slice.call(document.querySelectorAll(sel)).filter(function (el) { return !el.closest('.hero, .opener') && !el.matches('.split, .write'); });
   els.forEach(function (el) { el.classList.add('reveal'); });
   if (!('IntersectionObserver' in window)) { els.forEach(function (el) { el.classList.add('in'); }); return; }
