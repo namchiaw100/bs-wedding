@@ -1547,7 +1547,12 @@ var RSVP_ENDPOINT = 'https://script.google.com/macros/s/AKfycbx0JkLQeYfKkWyp0au0
     h.setAttribute('aria-label', text); h.innerHTML = html; h.classList.add('split');
   });
   /* 5 + 6: เริ่มเมื่อเลื่อนถึง */
-  var targets = document.querySelectorAll('.split, .write, .side-photo');
+  var pw = document.querySelector('.pair-wrap');
+  if (pw && 'IntersectionObserver' in window && !reduce) {
+    var pio = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { pw.querySelectorAll('.side-photo').forEach(function (f) { f.classList.add('in'); }); pio.disconnect(); } }, { threshold: .3 });
+    pio.observe(pw);
+  } else if (pw) pw.querySelectorAll('.side-photo').forEach(function (f) { f.classList.add('in'); });
+  var targets = document.querySelectorAll('.split, .write');
   if (!('IntersectionObserver' in window) || reduce) { targets.forEach(function (t) { t.classList.add('in'); }); return; }
   var io = new IntersectionObserver(function (en) {
     en.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
