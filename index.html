@@ -210,18 +210,15 @@ h2 { font-size: clamp(2.1rem, 5vw, 2.8rem); }
 .swatch { display: grid; justify-items: center; gap: 8px; min-width: 0; }
 .swatch i { width: clamp(48px, 15vw, 76px); aspect-ratio: 1; border-radius: 50%; border: 1px solid rgba(78,64,59,.18); position: relative; overflow: hidden;
   box-shadow: 0 6px 14px rgba(78,64,59,.12); transform: scale(0) rotate(-90deg); opacity: 0; transition: transform .8s cubic-bezier(.34,1.56,.64,1), opacity .5s; }
-.swatch i::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.55) 48%, transparent 66%); transform: translateX(-120%); }
 .swatches.in .swatch i { transform: none; opacity: 1; animation: swFloat 3.6s ease-in-out infinite; }
-.swatches.in .swatch i::after { animation: swShine 4.5s ease-in-out infinite; }
-.swatches.in .swatch:nth-child(1) i { transition-delay: 0s; animation-delay: 0s; } .swatches.in .swatch:nth-child(1) i::after { animation-delay: 1s; }
-.swatches.in .swatch:nth-child(2) i { transition-delay: .12s; animation-delay: .4s; } .swatches.in .swatch:nth-child(2) i::after { animation-delay: 1.3s; }
-.swatches.in .swatch:nth-child(3) i { transition-delay: .24s; animation-delay: .8s; } .swatches.in .swatch:nth-child(3) i::after { animation-delay: 1.6s; }
-.swatches.in .swatch:nth-child(4) i { transition-delay: .36s; animation-delay: 1.2s; } .swatches.in .swatch:nth-child(4) i::after { animation-delay: 1.9s; }
-.swatches.in .swatch:nth-child(5) i { transition-delay: .48s; animation-delay: 1.6s; } .swatches.in .swatch:nth-child(5) i::after { animation-delay: 2.2s; }
+.swatches.in .swatch:nth-child(1) i { transition-delay: 0s; animation-delay: 0s; }
+.swatches.in .swatch:nth-child(2) i { transition-delay: .12s; animation-delay: .4s; }
+.swatches.in .swatch:nth-child(3) i { transition-delay: .24s; animation-delay: .8s; }
+.swatches.in .swatch:nth-child(4) i { transition-delay: .36s; animation-delay: 1.2s; }
+.swatches.in .swatch:nth-child(5) i { transition-delay: .48s; animation-delay: 1.6s; }
 .swatch:hover i, .swatch:active i { transform: scale(1.12); }
 @keyframes swFloat { 50% { translate: 0 -6px; } }
-@keyframes swShine { 0%, 60% { transform: translateX(-120%); } 85%, 100% { transform: translateX(120%); } }
-@media (prefers-reduced-motion: reduce) { .swatch i { transform: none; opacity: 1; transition: none; } .swatches.in .swatch i, .swatches.in .swatch i::after { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .swatch i { transform: none; opacity: 1; transition: none; } .swatches.in .swatch i { animation: none; } }
 .swatch span { white-space: nowrap; font-size: clamp(.68rem, 2.9vw, .85rem); color: var(--muted); line-height: 1.3; }
 
 /* ---------- Gallery ---------- */
@@ -596,6 +593,25 @@ html.env-lock, html.env-lock body { overflow: hidden; }
   .timeline::before { transform: none; } .timeline li .pic, .timeline li .dot, .timeline li > span:last-child { opacity: 1; transform: none; }
 }
 
+
+/* ---------- Outfit preview ---------- */
+button.swatch { background: none; border: 0; padding: 0; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+button.swatch:focus-visible i { outline: 2px solid var(--forest); outline-offset: 3px; }
+.swatch.sel i { box-shadow: 0 0 0 3px var(--paper), 0 0 0 5px var(--forest), 0 6px 14px rgba(78,64,59,.12); }
+.swatch.sel span { color: var(--forest); font-weight: 600; }
+.outfit { width: 100%; max-width: 420px; margin-top: 14px; display: grid; justify-items: center; gap: 6px; }
+.outfit-hint { font-size: .85rem; color: var(--muted); }
+.outfit-stage { display: flex; justify-content: center; gap: clamp(16px, 8vw, 48px); max-height: 0; overflow: hidden; opacity: 0; transition: max-height .7s ease, opacity .5s ease; }
+.outfit.show .outfit-stage { max-height: 240px; opacity: 1; }
+.outfit.show .outfit-hint { display: none; }
+.look { margin: 0; display: grid; justify-items: center; gap: 4px; }
+.look svg { width: clamp(84px, 26vw, 120px); height: auto; color: #A6C3A5; transition: color .6s ease; filter: drop-shadow(0 6px 10px rgba(78,64,59,.12)); }
+.outfit.show .look { animation: lookPop .7s cubic-bezier(.34,1.56,.64,1) both; }
+.outfit.show .look:nth-child(2) { animation-delay: .12s; }
+@keyframes lookPop { from { transform: translateY(14px) scale(.85); opacity: 0; } }
+.look figcaption { font-size: .78rem; color: var(--muted); }
+.outfit-name { font-family: var(--display); font-style: italic; font-size: 1.15rem; color: var(--forest); min-height: 1.4em; }
+
 /* ---------- Footer ---------- */
 footer.site .wrap { padding-block: 48px 72px; }
 .foot-mono { width: 96px; height: auto; opacity: .9; }
@@ -918,11 +934,40 @@ footer.site .wrap { padding-block: 48px 72px; }
     <div class="heart-rule" aria-hidden="true"><i></i><svg><use href="#heart"/></svg><i></i></div>
     <p class="sub-th">ร่วมแต่งกายโทนสีของงาน</p>
     <div class="swatches">
-      <span class="swatch"><i style="background:#687665"></i><span>เขียวมอส</span></span>
-      <span class="swatch"><i style="background:#A6C3A5"></i><span>เขียวเสจ</span></span>
-      <span class="swatch"><i style="background:#D7DED6"></i><span>เขียวหมอก</span></span>
-      <span class="swatch"><i style="background:#F2E9DA"></i><span>ครีม</span></span>
-      <span class="swatch"><i style="background:#A2402F"></i><span>แดงอิฐ</span></span>
+      <button type="button" class="swatch" data-c="#687665" data-n="เขียวมอส" aria-label="ดูตัวอย่างชุดสีเขียวมอส"><i style="background:#687665"></i><span>เขียวมอส</span></button>
+      <button type="button" class="swatch" data-c="#A6C3A5" data-n="เขียวเสจ" aria-label="ดูตัวอย่างชุดสีเขียวเสจ"><i style="background:#A6C3A5"></i><span>เขียวเสจ</span></button>
+      <button type="button" class="swatch" data-c="#D7DED6" data-n="เขียวหมอก" aria-label="ดูตัวอย่างชุดสีเขียวหมอก"><i style="background:#D7DED6"></i><span>เขียวหมอก</span></button>
+      <button type="button" class="swatch" data-c="#F2E9DA" data-n="ครีม" aria-label="ดูตัวอย่างชุดสีครีม"><i style="background:#F2E9DA"></i><span>ครีม</span></button>
+      <button type="button" class="swatch" data-c="#A2402F" data-n="แดงอิฐ" aria-label="ดูตัวอย่างชุดสีแดงอิฐ"><i style="background:#A2402F"></i><span>แดงอิฐ</span></button>
+    </div>
+    <div class="outfit" id="outfit" aria-live="polite">
+      <p class="outfit-hint">แตะวงสีเพื่อดูตัวอย่างชุด ✨</p>
+      <div class="outfit-stage">
+        <figure class="look">
+          <svg viewBox="0 0 120 170" aria-hidden="true">
+            <g stroke="#6b5a4e" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M44 18 Q60 30 76 18 L80 40 Q72 46 74 58 L100 150 Q60 162 20 150 L46 58 Q48 46 40 40 Z" fill="currentColor"/>
+              <path d="M44 18 L36 8 M76 18 L84 8" fill="none"/>
+              <path d="M46 58 Q60 64 74 58" fill="none" opacity=".55"/>
+              <path d="M40 120 Q60 128 82 120" fill="none" opacity=".35"/>
+            </g>
+          </svg>
+          <figcaption>เดรส / กระโปรง</figcaption>
+        </figure>
+        <figure class="look">
+          <svg viewBox="0 0 120 170" aria-hidden="true">
+            <g stroke="#6b5a4e" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M38 22 L52 16 Q60 24 68 16 L82 22 L108 44 L96 60 L86 50 L86 120 L34 120 L34 50 L24 60 L12 44 Z" fill="currentColor"/>
+              <path d="M52 16 L60 36 L68 16" fill="#FFFDF9"/>
+              <path d="M60 36 V118" fill="none" opacity=".5"/>
+              <circle cx="60" cy="56" r="1.6" fill="#6b5a4e"/><circle cx="60" cy="76" r="1.6" fill="#6b5a4e"/><circle cx="60" cy="96" r="1.6" fill="#6b5a4e"/>
+              <path d="M38 122 L36 160 L58 160 L60 132 L62 160 L84 160 L82 122 Z" fill="#E9E2D6"/>
+            </g>
+          </svg>
+          <figcaption>เสื้อเชิ้ต / เสื้อ</figcaption>
+        </figure>
+      </div>
+      <p class="outfit-name" id="outfit-name"></p>
     </div>
     <p class="sorry">(ขออภัยหากมิได้มาเรียนเชิญด้วยตนเอง)</p>
   </div>
@@ -1628,6 +1673,21 @@ var RSVP_ENDPOINT = 'https://script.google.com/macros/s/AKfycbx0JkLQeYfKkWyp0au0
     }, { threshold: .6 });
     io.observe(ty);
   } else if (ty) ty.classList.add('in');
+})();
+
+
+/* ---------------- Color Theme: แตะวงสีเพื่อดูตัวอย่างชุด ---------------- */
+(function () {
+  var box = document.getElementById('outfit'); if (!box) return;
+  var name = document.getElementById('outfit-name'), sw = document.querySelectorAll('button.swatch');
+  sw.forEach(function (b) {
+    b.addEventListener('click', function () {
+      sw.forEach(function (x) { x.classList.toggle('sel', x === b); });
+      box.querySelectorAll('.look svg').forEach(function (v) { v.style.color = b.dataset.c; });
+      name.textContent = 'ชุดโทน' + b.dataset.n;
+      box.classList.remove('show'); void box.offsetWidth; box.classList.add('show');
+    });
+  });
 })();
 
 /* ---------------- Doors open on load, scroll reveal, butterflies ---------------- */
