@@ -206,10 +206,23 @@ h2 { font-size: clamp(2.1rem, 5vw, 2.8rem); }
 .venue-addr { color: var(--muted); font-size: .95rem; }
 
 /* ---------- Color theme ---------- */
-.swatches { display: flex; flex-wrap: wrap; gap: 18px 16px; justify-content: center; margin-top: 8px; }
-.swatch { display: grid; justify-items: center; gap: 8px; width: 78px; }
-.swatch i { width: 64px; height: 64px; border-radius: 50%; border: 1px solid rgba(78,64,59,.18); }
-.swatch span { font-size: .8rem; color: var(--muted); line-height: 1.3; }
+.swatches { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(6px, 2vw, 18px); width: 100%; max-width: 560px; margin-top: 12px; }
+.swatch { display: grid; justify-items: center; gap: 8px; min-width: 0; }
+.swatch i { width: clamp(48px, 15vw, 76px); aspect-ratio: 1; border-radius: 50%; border: 1px solid rgba(78,64,59,.18); position: relative; overflow: hidden;
+  box-shadow: 0 6px 14px rgba(78,64,59,.12); transform: scale(0) rotate(-90deg); opacity: 0; transition: transform .8s cubic-bezier(.34,1.56,.64,1), opacity .5s; }
+.swatch i::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.55) 48%, transparent 66%); transform: translateX(-120%); }
+.swatches.in .swatch i { transform: none; opacity: 1; animation: swFloat 3.6s ease-in-out infinite; }
+.swatches.in .swatch i::after { animation: swShine 4.5s ease-in-out infinite; }
+.swatches.in .swatch:nth-child(1) i { transition-delay: 0s; animation-delay: 0s; } .swatches.in .swatch:nth-child(1) i::after { animation-delay: 1s; }
+.swatches.in .swatch:nth-child(2) i { transition-delay: .12s; animation-delay: .4s; } .swatches.in .swatch:nth-child(2) i::after { animation-delay: 1.3s; }
+.swatches.in .swatch:nth-child(3) i { transition-delay: .24s; animation-delay: .8s; } .swatches.in .swatch:nth-child(3) i::after { animation-delay: 1.6s; }
+.swatches.in .swatch:nth-child(4) i { transition-delay: .36s; animation-delay: 1.2s; } .swatches.in .swatch:nth-child(4) i::after { animation-delay: 1.9s; }
+.swatches.in .swatch:nth-child(5) i { transition-delay: .48s; animation-delay: 1.6s; } .swatches.in .swatch:nth-child(5) i::after { animation-delay: 2.2s; }
+.swatch:hover i, .swatch:active i { transform: scale(1.12); }
+@keyframes swFloat { 50% { translate: 0 -6px; } }
+@keyframes swShine { 0%, 60% { transform: translateX(-120%); } 85%, 100% { transform: translateX(120%); } }
+@media (prefers-reduced-motion: reduce) { .swatch i { transform: none; opacity: 1; transition: none; } .swatches.in .swatch i, .swatches.in .swatch i::after { animation: none; } }
+.swatch span { white-space: nowrap; font-size: clamp(.68rem, 2.9vw, .85rem); color: var(--muted); line-height: 1.3; }
 
 /* ---------- Gallery ---------- */
 .gallery-band { background: var(--night); color: var(--paper); }
@@ -1542,7 +1555,7 @@ var RSVP_ENDPOINT = 'https://script.google.com/macros/s/AKfycbx0JkLQeYfKkWyp0au0
     var pio = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { pw.querySelectorAll('.side-photo').forEach(function (f) { f.classList.add('in'); }); pio.disconnect(); } }, { threshold: .3 });
     pio.observe(pw);
   } else if (pw) pw.querySelectorAll('.side-photo').forEach(function (f) { f.classList.add('in'); });
-  var targets = document.querySelectorAll('.split, .write');
+  var targets = document.querySelectorAll('.split, .write, .swatches');
   if (!('IntersectionObserver' in window) || reduce) { targets.forEach(function (t) { t.classList.add('in'); }); return; }
   var io = new IntersectionObserver(function (en) {
     en.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
@@ -1574,7 +1587,7 @@ var RSVP_ENDPOINT = 'https://script.google.com/macros/s/AKfycbx0JkLQeYfKkWyp0au0
     setTimeout(function () { doors.classList.add('done'); }, 2000);
   }
   /* fade-up on scroll */
-  var sel = '.land-row figure, .band h2, .band .sub-th, .timeline li, .peek, .g-chap, .trio figure, .when-card, .pair, .families, .swatch, #venue iframe, .gift-card, .form, .wish, .cal';
+  var sel = '.land-row figure, .band h2, .band .sub-th, .timeline li, .peek, .g-chap, .trio figure, .when-card, .pair, .families, #venue iframe, .gift-card, .form, .wish, .cal';
   var els = Array.prototype.slice.call(document.querySelectorAll(sel)).filter(function (el) { return !el.closest('.hero, .opener') && !el.matches('.split, .write'); });
   els.forEach(function (el) { el.classList.add('reveal'); });
   if (!('IntersectionObserver' in window)) { els.forEach(function (el) { el.classList.add('in'); }); return; }
