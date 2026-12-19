@@ -431,7 +431,7 @@ html.env-lock, html.env-lock body { overflow: hidden; }
 /* ---------- Photo row (Our Wedding) ---------- */
 
 /* ---------- Calendar ---------- */
-.cal { width: min(100%, 340px); background: rgba(255,255,255,.72); border: 1px solid rgba(70,87,74,.15); border-radius: 18px; padding: 18px 18px 16px; box-shadow: 0 10px 30px rgba(70,87,74,.12); display: grid; gap: 2px; }
+.cal { margin-top: 18px; width: min(100%, 340px); background: rgba(255,255,255,.72); border: 1px solid rgba(70,87,74,.15); border-radius: 18px; padding: 18px 18px 16px; box-shadow: 0 10px 30px rgba(70,87,74,.12); display: grid; gap: 2px; }
 .cal-dow { font-family: var(--display); font-weight: 600; letter-spacing: .3em; color: var(--forest); font-size: 1.15rem; }
 .cal-th { font-weight: 500; color: var(--ink); }
 .cal-en { font-family: var(--display); font-style: italic; color: var(--muted); font-size: .95rem; margin-bottom: 8px; }
@@ -721,12 +721,6 @@ footer.site .wrap { padding-block: 48px 72px; }
   <div class="wrap center">
     <p class="caps" style="font-size:.8rem;color:var(--muted)">Save the date</p>
     <h2 class="h-th">นับถอยหลังสู่วันสำคัญ</h2>
-    <div class="cal reveal" aria-label="ปฏิทินกุมภาพันธ์ 2570">
-      <p class="cal-dow">SATURDAY</p>
-      <p class="cal-th">เสาร์ที่ 13 กุมภาพันธ์ 2570</p>
-      <p class="cal-en">February 13, 2027</p>
-      <div class="cal-grid"><span class="dow">อา</span><span class="dow">จ</span><span class="dow">อ</span><span class="dow">พ</span><span class="dow">พฤ</span><span class="dow">ศ</span><span class="dow">ส</span><span></span><span class="day">1</span><span class="day">2</span><span class="day">3</span><span class="day">4</span><span class="day">5</span><span class="day">6</span><span class="day">7</span><span class="day">8</span><span class="day">9</span><span class="day">10</span><span class="day">11</span><span class="day">12</span><span class="day hit" aria-label="วันเสาร์ที่ 13 กุมภาพันธ์ 2570 วันแต่งงาน"><svg aria-hidden="true"><use href="#heart"/></svg><b>13</b></span><span class="day">14</span><span class="day">15</span><span class="day">16</span><span class="day">17</span><span class="day">18</span><span class="day">19</span><span class="day">20</span><span class="day">21</span><span class="day">22</span><span class="day">23</span><span class="day">24</span><span class="day">25</span><span class="day">26</span><span class="day">27</span><span class="day">28</span></div>
-    </div>
     <div class="count" id="count">
       <div><b id="cd-d">–</b><span>วัน</span></div>
       <div><b id="cd-h">–</b><span>ชั่วโมง</span></div>
@@ -734,13 +728,18 @@ footer.site .wrap { padding-block: 48px 72px; }
       <div><b id="cd-s">–</b><span>วินาที</span></div>
     </div>
     <p class="count-done" id="count-done" hidden>วันนี้คือวันสำคัญของเรา ♥</p>
+    <div class="cal reveal" aria-label="ปฏิทินกุมภาพันธ์ 2570">
+      <p class="cal-dow">SATURDAY</p>
+      <p class="cal-th">เสาร์ที่ 13 กุมภาพันธ์ 2570</p>
+      <p class="cal-en">February 13, 2027</p>
+      <div class="cal-grid"><span class="dow">อา</span><span class="dow">จ</span><span class="dow">อ</span><span class="dow">พ</span><span class="dow">พฤ</span><span class="dow">ศ</span><span class="dow">ส</span><span></span><span class="day">1</span><span class="day">2</span><span class="day">3</span><span class="day">4</span><span class="day">5</span><span class="day">6</span><span class="day">7</span><span class="day">8</span><span class="day">9</span><span class="day">10</span><span class="day">11</span><span class="day">12</span><span class="day hit" aria-label="วันเสาร์ที่ 13 กุมภาพันธ์ 2570 วันแต่งงาน"><svg aria-hidden="true"><use href="#heart"/></svg><b>13</b></span><span class="day">14</span><span class="day">15</span><span class="day">16</span><span class="day">17</span><span class="day">18</span><span class="day">19</span><span class="day">20</span><span class="day">21</span><span class="day">22</span><span class="day">23</span><span class="day">24</span><span class="day">25</span><span class="day">26</span><span class="day">27</span><span class="day">28</span></div>
+    </div>
   </div>
 </section>
 
 <!-- ============ INVITATION + BRIDE & GROOM ============ -->
 <section class="band" id="invite">
   <div class="wrap center">
-    <p class="g-chap"><span class="write">Chapter I</span></p>
     <div class="peek" aria-roledescription="carousel" aria-label="ภาพชุดกลางวัน">
       <div class="peek-track">
         <figure><img src="images/photo-05.webp" width="923" height="1400" alt="ภาพกลางวัน 1" loading="lazy" decoding="async"></figure>
@@ -889,7 +888,6 @@ footer.site .wrap { padding-block: 48px 72px; }
 <!-- ============ GALLERY ============ -->
 <section class="band gallery-band" id="moments">
   <div class="wrap center">
-    <p class="g-chap"><span class="write">Chapter II</span></p>
     <div class="peek filmy" aria-roledescription="carousel" aria-label="ภาพชุดกลางคืน แบบม้วนฟิล์ม">
       <div class="peek-track">
         <figure><img src="images/photo-08.webp" width="1024" height="1366" alt="ภาพกลางคืน 1" loading="lazy" decoding="async"><figcaption>01A</figcaption></figure>
